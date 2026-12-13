@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050710">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'none';">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -39,10 +39,11 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opaci
 .section-label{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:6px 13px 6px 11px;border-radius:99px;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:rgba(255,235,205,.95);background:linear-gradient(180deg,rgba(255,220,180,.16),rgba(255,180,120,.06)),rgba(255,159,10,.08);border:1px solid rgba(255,180,100,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(255,140,60,.18)}
 .section-label:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
 .row{display:flex;gap:10px}.row .field{flex:1}.field{margin-bottom:14px}.field:last-child{margin-bottom:0}
-label{display:block;font-size:11.5px;color:var(--text-2);margin:0 0 7px 4px;font-weight:600;letter-spacing:-.05px}
+label{display:block;font-size:11.5px;color:var(--text-2);margin:0 0 7px 4px;font-weight:600;letter-spacing:-.05px;cursor:pointer}
 input,select,textarea{width:100%;border:1px solid var(--glass-border-soft);border-radius:14px;padding:12px 14px;font-size:16px;font-family:inherit;color:var(--text);outline:none;letter-spacing:-.1px;background:linear-gradient(180deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.05) 100%);box-shadow:inset 0 1px 2px rgba(0,0,0,.30),inset 0 -1px 0 rgba(255,255,255,.05);transition:border-color .15s var(--ease),background .15s var(--ease),box-shadow .15s var(--ease);-webkit-appearance:none}
 input::placeholder,textarea::placeholder{color:rgba(255,255,255,.32)}
 input:focus,select:focus,textarea:focus{border-color:rgba(255,180,100,.55);background:linear-gradient(180deg,rgba(255,180,100,.15) 0%,rgba(255,180,100,.05) 100%);box-shadow:inset 0 1px 2px rgba(0,0,0,.30),inset 0 0 0 1px rgba(255,200,130,.20),0 0 0 3px rgba(255,159,10,.16)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid rgba(255,200,130,.9);outline-offset:2px}
 textarea{resize:vertical;min-height:78px;line-height:1.45;scrollbar-width:none;-ms-overflow-style:none}
 textarea::-webkit-scrollbar{width:0;height:0;display:none}
 select{background-image:linear-gradient(45deg,transparent 50%,rgba(255,255,255,.5) 50%),linear-gradient(135deg,rgba(255,255,255,.5) 50%,transparent 50%);background-position:calc(100% - 18px) center,calc(100% - 13px) center;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:36px}
@@ -71,17 +72,17 @@ button.generate>span,.enterBtn>span,.dlBtn>span{position:relative;z-index:2;poin
 .phoneOuter{display:flex;justify-content:center}
 .phone{width:100%;max-width:300px;border-radius:38px;padding:8px;background:linear-gradient(165deg,#2b2c35 0%,#0b0c10 55%,#050508 100%);box-shadow:0 40px 90px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.10),0 0 40px -8px rgba(120,140,255,.20),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.05);position:relative;contain:layout style}
 .screen{background:linear-gradient(180deg,#000 0%,#07080b 100%);border-radius:30px;overflow:hidden;position:relative}
-.screen:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.85;background:radial-gradient(circle at 18% 25%,rgba(85,86,95,.55) 0%,transparent 55%),radial-gradient(circle at 75% 20%,rgba(60,61,71,.55) 0%,transparent 60%),radial-gradient(circle at 40% 90%,rgba(44,45,53,.55) 0%,transparent 55%)}
+.screen:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.85;background:linear-gradient(135deg,rgba(85,86,95,.55) 0%,transparent 55%),linear-gradient(225deg,rgba(60,61,71,.55) 0%,transparent 60%),linear-gradient(45deg,rgba(44,45,53,.55) 0%,transparent 55%)}
 .notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:84px;height:22px;background:#000;border-radius:14px;z-index:5}
 .homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:96px;height:4px;background:#fff;border-radius:3px;opacity:.85;z-index:5}
 .status{display:flex;justify-content:space-between;align-items:center;padding:20px 18px 4px;font-size:11px;font-weight:600;color:#fff;position:relative;z-index:1}
 .status .time{font-variant-numeric:tabular-nums;font-size:9.5px}
 .stat-right{display:flex;align-items:center;gap:2.5px;font-size:9.5px;max-width:135px}
-.wifi{display:block;margin:0 1px}.sigbars{display:block}.batt{display:flex;align-items:center}
+.wifi{display:block;margin:0 1px}.sigbars{display:block}.sigbars rect{transition:opacity .18s var(--ease)}.batt{display:flex;align-items:center}
 .battshell{position:relative;width:26px;height:11px;border:.9px solid #fff;border-radius:2.5px;overflow:hidden}
-.battshell:after{content:"";position:absolute;right:-2.2px;top:3px;width:1.2px;height:5px;background:#fff;border-radius:0 1px 1px 0}
-.battfill{position:absolute;inset:1px;border-radius:1.5px}
-.battnum{position:relative;z-index:1;height:100%;display:flex;align-items:center;justify-content:center;font-size:7.5px;font-weight:800;letter-spacing:-.2px}
+.battfill{position:absolute;top:1px;bottom:1px;left:1px;right:1px;border-radius:1.5px;transform-origin:left center;transform:scaleX(1);transition:transform .18s var(--ease),background .18s var(--ease);will-change:transform}
+.nub{width:2px;height:5px;background:#fff;border-radius:0 1px 1px 0;margin-left:1px;flex-shrink:0}
+.battnum{position:relative;z-index:1;height:100%;display:flex;align-items:center;justify-content:center;font-size:7.5px;font-weight:800;letter-spacing:-.2px;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 .contact{text-align:center;padding:2px 0 10px;border-bottom:1px solid #ffffff12;position:relative;z-index:1}
 .contact .av{width:30px;height:30px;border-radius:50%;margin:0 auto 4px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#e6e6ee;background:linear-gradient(150deg,#4a4d5a,#23242b);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 10px rgba(0,0,0,.4);overflow:hidden;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Inter,sans-serif;line-height:1}
 .contact .nm{font-size:11px;color:#c9c9d1;font-weight:600}
@@ -103,7 +104,7 @@ button.generate>span,.enterBtn>span,.dlBtn>span{position:relative;z-index:2;poin
 .taphint{font-size:11px;color:var(--text-3);text-align:center;margin-top:20px;letter-spacing:-.05px}
 .dlWrap{text-align:center;margin-top:14px;position:relative;z-index:2}
 .foot{text-align:center;margin-top:36px}.foot .credit{font-size:11.5px;color:var(--text-2);font-weight:700;letter-spacing:.1px}.foot .note{font-size:11px;color:var(--text-3);margin-top:6px;line-height:1.5}
-.landing{position:relative;z-index:1;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .22s var(--ease),transform .22s var(--ease);will-change:opacity,transform}
+.landing{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .22s var(--ease),transform .22s var(--ease);will-change:opacity,transform}
 .landingInner{text-align:center;transform:translateY(-14%);display:flex;flex-direction:column;align-items:center;gap:28px}
 .landingMark{width:60px;height:60px;border-radius:20px;font-size:21px;margin:0}
 .landingCard{position:relative;overflow:hidden;isolation:isolate;padding:36px 28px;border-radius:36px;background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.06) 45%,rgba(255,255,255,.03) 100%);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 2px 0 rgba(255,255,255,.48),inset 0 -1px 1px rgba(0,0,0,.32),inset 1px 0 0 rgba(255,255,255,.08),inset -1px 0 0 rgba(255,255,255,.08),0 40px 90px -20px rgba(0,0,0,.85),0 12px 32px rgba(0,0,0,.40)}
@@ -112,259 +113,6 @@ button.generate>span,.enterBtn>span,.dlBtn>span{position:relative;z-index:2;poin
 .heroWrap::before{content:"";position:absolute;inset:-40px;background:radial-gradient(ellipse 65% 50% at 50% 45%,rgba(167,243,208,.32),transparent 72%),radial-gradient(ellipse 45% 35% at 35% 65%,rgba(147,197,253,.26),transparent 72%),radial-gradient(ellipse 50% 40% at 65% 35%,rgba(199,210,254,.22),transparent 72%);z-index:-1;pointer-events:none;contain:layout paint}
 .heroTitle{margin:0;position:relative;z-index:1;font-size:26px;font-weight:800;line-height:1.28;letter-spacing:-.4px;background:linear-gradient(115deg,#fff 0%,#e0f2fe 20%,#bae6fd 38%,#a7f3d0 58%,#c7d2fe 78%,#fff 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:heroShimmer 14s ease-in-out infinite;will-change:background-position}
 @keyframes heroShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-@media (max-width:360px){.wrap{padding:24px 12px 48px}.panel{padding:18px;border-radius:26px}.row{gap:6px}.nowbtn{padding:0 12px;font-size:12px}button.generate{font-size:14px;padding:13px}.landingInner{transform:translateY(-8%)}.heroTitle{font-size:22px}.enterBtn{padding:14px 32px;font-size:14px}.dlBtn{padding:12px 22px;font-size:13px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
-@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.panel{background:rgba(22,26,38,.94)}.landingCard{background:rgba(22,26,38,.96)}input,select,textarea{background:rgba(255,255,255,.10)}.nowbtn{background:rgba(255,255,255,.12)}.tapback,.menu{background:rgba(60,60,70,.92)}}
-body.is-capturing .taphint{visibility:hidden !important;opacity:0 !important}
-body.is-capturing .tapback,body.is-capturing .menu{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:rgba(45,45,55,.95) !important}
-</style>
-</head>
-<body>
-<div class="landing" id="landing">
-  <div class="landingInner">
-    <div class="mark landingMark">SV</div>
-    <div class="landingCard"><div class="heroWrap"><h1 class="heroTitle">Welcome To<br>SXVV Chat Generator</h1></div></div>
-    <div class="glowWrap"><button class="enterBtn has-ripple" id="enterBtn" onclick="handleEnter(event)"><span>MASUK</span></button></div>
-  </div>
-</div>
-
-<div class="wrap" id="mainApp" style="display:none">
-  <div class="brand"><div class="mark">SV</div><div><h1>SXVV Chat Generator</h1><p>Buat mockup tampilan chat iOS</p></div></div>
-  <div class="panel">
-    <p class="section-label">Status bar</p>
-    <div class="row">
-      <div class="field"><label>Baterai</label><input id="battery" type="number" min="1" max="100" value="88" inputmode="numeric" autocomplete="off" oninput="scheduleGenerate()" onblur="clampBattery()" onwheel="this.blur()"></div>
-      <div class="field"><label>Sinyal</label><select id="signal" oninput="scheduleGenerate()"><option>5G</option><option selected>LTE</option><option>4G</option><option>3G</option><option>Wi-Fi</option><option>SOS</option></select></div>
-    </div>
-    <div class="row">
-      <div class="field"><label>Jam</label><div class="timerow">
-        <input id="time" value="11:11" maxlength="5" inputmode="numeric" autocomplete="off" oninput="handleTimeInput(event)" onblur="handleTimeBlur()">
-        <button class="nowbtn" type="button" onclick="useNow()">Now</button>
-      </div></div>
-    </div>
-    <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent);margin:20px 0"></div>
-    <p class="section-label">Percakapan</p>
-    <div class="field"><label>Nama kontak</label><input id="contact" value="Kontak" maxlength="40" autocomplete="off" oninput="scheduleGenerate()"></div>
-    <div class="field"><label>Pesan masuk</label><textarea id="message" maxlength="800" autocomplete="off" oninput="scheduleGenerate()">Tidak pernah menjadi bintang, tapi tak pernah dikenal karena terlalu terang</textarea></div>
-    <div class="field"><label>Pesan balasan (opsional)</label><textarea id="reply" maxlength="800" autocomplete="off" oninput="scheduleGenerate()" placeholder="Kosongkan kalau gak perlu"></textarea></div>
-    <div class="field"><label>Reaksi (tapback)</label><select id="reaction" oninput="scheduleGenerate()"><option value="🔥" selected>🔥 Fire</option><option value="⚡">⚡ Zap</option><option value="🚀">🚀 Rocket</option></select></div>
-    <div class="row" style="margin-top:20px">
-      <button class="generate has-ripple" id="btnBuat" style="margin-top:0;flex:1" onclick="handleAction('buat',event)"><span>Buat</span></button>
-      <button class="nowbtn has-ripple" id="btnReset" style="flex-shrink:0;padding:0 20px" type="button" onclick="handleAction('reset',event)"><span>Reset</span></button>
-    </div>
-  </div>
-
-  <div class="resultTitle">Hasil</div>
-  <div class="phoneOuter"><div class="phone"><div class="screen">
-    <div class="notch"></div><div class="homebar"></div>
-    <div class="status">
-      <span class="time" id="clock">11:11</span>
-      <div class="stat-right">
-        <span id="sigLabel" style="display:none"></span>
-        <span id="sosLabel" style="display:none;letter-spacing:.3px">SOS</span>
-        <svg class="sigbars" id="sigbars" viewBox="0 0 18 12" width="15" height="10"><rect x="0" y="7" width="3" height="5" rx="0.7" fill="#fff"/><rect x="5" y="5" width="3" height="7" rx="0.7" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="0.7" fill="#fff"/><rect x="15" y="1" width="3" height="11" rx="0.7" fill="#fff"/></svg>
-        <svg class="wifi" id="wifiIcon" viewBox="0 0 16 12" width="11" height="9"><path d="M8 10.4a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2zM4.9 7.2a4.6 4.6 0 0 1 6.2 0 .55.55 0 0 1-.75.8 3.5 3.5 0 0 0-4.7 0 .55.55 0 0 1-.75-.8zM2.6 4.6a8.2 8.2 0 0 1 10.8 0 .55.55 0 1 1-.73.82 7.1 7.1 0 0 0-9.34 0 .55.55 0 1 1-.73-.82z" fill="#fff"/></svg>
-        <span class="batt"><span class="battshell"><span class="battfill" id="battfill"></span><span class="battnum" id="battpct">88</span></span></span>
-      </div>
-    </div>
-    <div class="contact"><div class="av" id="avatar">K</div><div class="nm" id="contactName">Kontak</div></div>
-    <div class="chat" id="chatArea">
-      <div class="tapback" id="tapback"><span class="tbEmoji" data-v="🔥">🔥</span><span class="tbEmoji" data-v="⚡">⚡</span><span class="tbEmoji" data-v="🚀">🚀</span><span class="tbMore">+</span></div>
-      <div class="bubbleWrap" id="inBubbleWrap"><div class="msg in"><span id="showmsg"></span></div><div class="time2" id="time2">11:11</div></div>
-      <div class="bubbleWrap out" id="replyWrap" style="display:none"><div class="msg out"><span id="showReply"></span></div><div class="time2" id="timeReply">11:11</div></div>
-      <div class="menu">
-        <div>Membalas <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></span></div>
-        <div>Teruskan <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></span></div>
-        <div>Salin <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span></div>
-        <div>Beri Bintang <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span></div>
-        <div class="danger">Hapus <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ff6b66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></span></div>
-      </div>
-      <div class="menu menu2"><div>Lainnya... <span></span></div></div>
-    </div>
-  </div></div></div>
-
-  <div class="taphint">Download PNG kualitas tinggi di bawah ini</div>
-  <div class="dlWrap"><div class="glowWrap"><button class="dlBtn has-ripple" id="dlBtn" onclick="saveHighRes(event)"><span>⬇ Download Gambar</span></button></div></div>
-  <div class="foot"><div class="credit">SXVV Chat Generator • SV</div><div class="note">Mockup tampilan chat, bukan aplikasi pesan asli dan tidak mengubah aplikasi apa pun.</div></div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="window.__html2canvasFailed=true;"></script>
-<script>
-(function(){
-  'use strict';
-  const $ = id => document.getElementById(id);
-  const EL = {};
-  ['battery','signal','time','contact','message','reply','reaction','clock','time2','timeReply','sigLabel','sosLabel','sigbars','wifiIcon','battfill','battpct','contactName','avatar','showmsg','showReply','inBubbleWrap','replyWrap','tapback','chatArea','landing','mainApp','enterBtn','btnBuat','btnReset','dlBtn'].forEach(id => EL[id] = $(id));
-  const TB = document.querySelectorAll('.tbEmoji');
-  const DEFAULTS = {battery:'88', time:'11:11', signal:'LTE', contact:'Kontak',
-    message:'Tidak pernah menjadi bintang, tapi tak pernah dikenal karena terlalu terang', reply:'', reaction:'🔥'};
-  let entering = false, pending = false, saving = false;
-  const pad = n => String(n).padStart(2,'0');
-  const show = (el, val) => { if(el.style.display !== val) el.style.display = val; };
-  const text = (el, val) => { if(el.textContent !== String(val)) el.textContent = val; };
-  const battValue = () => { const v = parseInt(EL.battery.value, 10); return isNaN(v) ? 88 : Math.max(1, Math.min(100, v)); };
-
-  function firstGrapheme(str){
-    str = (str || '').trim();
-    if(!str) return 'K';
-    const first = window.Intl && Intl.Segmenter
-      ? new Intl.Segmenter().segment(str)[Symbol.iterator]().next().value.segment
-      : Array.from(str)[0];
-    return first.toUpperCase();
-  }
-
-  function handleTimeInput(ev){
-    const deleting = !!(ev && ev.inputType && ev.inputType.indexOf('delete') === 0);
-    let v = EL.time.value.replace(/[^0-9:]/g, '');
-    if(!deleting && v.indexOf(':') === -1 && v.length >= 2){
-      if(v.length === 2 && +v > 23) v = '0' + v[0] + ':' + v[1];
-      else v = v.slice(0,2) + ':' + v.slice(2,4);
-    }
-    EL.time.value = v.slice(0,5);
-    scheduleGenerate();
-  }
-
-  function handleTimeBlur(){
-    const v = EL.time.value;
-    let h, m;
-    if(v.indexOf(':') > -1){ [h, m] = v.split(':'); }
-    else {
-      const cut = v.length === 3 ? 1 : 2;
-      h = v.slice(0,cut); m = v.slice(cut,4);
-    }
-    EL.time.value = v.replace(/:/g,'') === '' ? '11:11'
-      : pad(Math.min(23, parseInt(h,10) || 0)) + ':' + pad(Math.min(59, parseInt(m,10) || 0));
-    generate();
-  }
-
-  function generate(){
-    const b = battValue();
-    const t = EL.time.value || '11:11';
-    const s = EL.signal.value || 'LTE';
-    const contact = EL.contact.value || 'Kontak';
-    const m = EL.message.value;
-    const reply = EL.reply.value.trim();
-    text(EL.clock, t); text(EL.time2, t); text(EL.timeReply, t);
-    const sos = s === 'SOS', wifi = s === 'Wi-Fi';
-    text(EL.sigLabel, s);
-    show(EL.sigLabel, !sos && !wifi ? 'inline' : 'none');
-    show(EL.sosLabel, sos ? 'inline' : 'none');
-    show(EL.sigbars, sos || wifi ? 'none' : 'block');
-    show(EL.wifiIcon, wifi ? 'block' : 'none');
-    EL.battfill.style.background = b < 20 ? '#ff3b30' : '#ffd400';
-    EL.battpct.style.color = b < 20 ? '#ffffff' : '#241a00';
-    text(EL.battpct, b);
-    text(EL.contactName, contact);
-    text(EL.avatar, firstGrapheme(contact));
-    text(EL.showmsg, m);
-    text(EL.showReply, reply);
-    show(EL.inBubbleWrap, m.trim() ? 'inline-block' : 'none');
-    show(EL.tapback, m.trim() ? 'flex' : 'none');
-    show(EL.replyWrap, reply ? 'inline-block' : 'none');
-    TB.forEach(e => e.classList.toggle('sel', e.dataset.v === EL.reaction.value));
-  }
-
-  function scheduleGenerate(){
-    if(pending) return;
-    pending = true;
-    requestAnimationFrame(() => { pending = false; generate(); });
-  }
-  function clampBattery(){ EL.battery.value = battValue(); generate(); }
-  function resetFields(){ Object.keys(DEFAULTS).forEach(k => EL[k].value = DEFAULTS[k]); generate(); }
-  function useNow(){ const d = new Date(); EL.time.value = pad(d.getHours()) + ':' + pad(d.getMinutes()); generate(); }
-
-  function playBurst(btn, ev){
-    if(!btn || btn.dataset.bursting === '1') return;
-    btn.dataset.bursting = '1';
-    const rect = btn.getBoundingClientRect();
-    const real = ev && typeof ev.clientX === 'number' && (ev.clientX !== 0 || ev.clientY !== 0);
-    const px = real ? ev.clientX : rect.left + rect.width/2;
-    const py = real ? ev.clientY : rect.top + rect.height/2;
-    const ripple = document.createElement('span');
-    ripple.className = 'ripple';
-    ripple.style.width = ripple.style.height = Math.max(rect.width, rect.height)*2.2 + 'px';
-    ripple.style.setProperty('--rx', (px - rect.left) + 'px');
-    ripple.style.setProperty('--ry', (py - rect.top) + 'px');
-    btn.appendChild(ripple);
-    const glow = document.createElement('div');
-    glow.className = 'glowBurst';
-    glow.style.width = glow.style.height = Math.max(rect.width, rect.height)*2.4 + 'px';
-    glow.style.left = (rect.left + rect.width/2) + 'px';
-    glow.style.top = (rect.top + rect.height/2) + 'px';
-    document.body.appendChild(glow);
-    btn.classList.add('bursting');
-    setTimeout(() => { ripple.remove(); glow.remove(); btn.classList.remove('bursting'); delete btn.dataset.bursting; }, 500);
-  }
-
-  function handleEnter(ev){
-    if(entering) return;
-    entering = true;
-    playBurst(EL.enterBtn, ev);
-    requestAnimationFrame(() => { EL.landing.style.opacity = '0'; EL.landing.style.transform = 'scale(.98)'; });
-    setTimeout(() => {
-      EL.landing.style.display = 'none';
-      EL.mainApp.style.display = 'block';
-      generate();
-      window.scrollTo(0,0);
-    }, 320);
-  }
-
-  function handleAction(type, ev){
-    playBurst(ev.currentTarget, ev);
-    if(type === 'buat') generate(); else resetFields();
-  }
-
-  async function tryNativeDownload(blob){
-    try{
-      if(!window.claude || typeof window.claude.use !== 'function') return false;
-      const dl = await window.claude.use('downloads');
-      if(!dl || typeof dl.save !== 'function') return false;
-      await dl.save({filename:'sxvv-chat.png', data:blob});
-      return true;
-    }catch(_){ return false; }
-  }
-
-  async function saveHighRes(ev){
-    if(saving) return;
-    if(window.__html2canvasFailed || typeof window.html2canvas !== 'function'){
-      alert('Library gambar belum termuat.\n\nPastikan ada koneksi internet, lalu tunggu beberapa detik dan coba lagi.');
-      return;
-    }
-    saving = true;
-    playBurst(EL.dlBtn, ev);
-    const span = EL.dlBtn.querySelector('span');
-    const label = span.textContent;
-    span.textContent = 'Menyiapkan...';
-    const target = document.querySelector('.screen'), chat = EL.chatArea;
-    const prev = {r:target.style.borderRadius, h:chat.style.maxHeight, o:chat.style.overflow, s:chat.scrollTop};
-    const restore = () => { target.style.borderRadius = prev.r; chat.style.maxHeight = prev.h; chat.style.overflow = prev.o; chat.scrollTop = prev.s; document.body.classList.remove('is-capturing'); };
-    try{
-      if(document.fonts) await document.fonts.ready.catch(() => {});
-      document.body.classList.add('is-capturing');
-      target.style.borderRadius = '0'; chat.style.maxHeight = 'none'; chat.style.overflow = 'visible'; chat.scrollTop = 0;
-      await new Promise(r => setTimeout(r, 60));
-      const canvas = await window.html2canvas(target, {scale:2, backgroundColor:'#000000', useCORS:true, logging:false, imageTimeout:8000});
-      restore();
-      const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
-      if(!blob) throw new Error('blob');
-      if(await tryNativeDownload(blob)) return;
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'sxvv-chat.png';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }catch(_){
-      alert('Gagal mengunduh gambar. Silakan coba lagi.');
-    }finally{
-      restore();
-      span.textContent = label;
-      saving = false;
-    }
-  }
-
-  Object.assign(window, {scheduleGenerate, clampBattery, resetFields, useNow, generate, handleEnter, handleAction, saveHighRes, handleTimeInput, handleTimeBlur});
-  generate();
-})();
-</script>
-</body>
-</html>
+.glowWrap{position:relative;display:inline-flex;align-items:center;justify-content:center;isolation:isolate}
+.glowWrap:before{content:"";position:absolute;inset:-12px;border-radius:999px;background:radial-gradient(50% 50% at 50% 50%,rgba(255,159,10,.32),transparent 72%);filter:blur(5px);z-index:-1;pointer-events:none}
+@media (max-width:360px){.
