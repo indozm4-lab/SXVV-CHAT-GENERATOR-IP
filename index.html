@@ -4,921 +4,114 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050710">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'none';">
+<meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <title>SXVV Chat Generator</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-/* =========================================================
-   1. ROOT & RESET
-   ========================================================= */
-:root{
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-  color-scheme:dark;
-
-  --amber:#FF9F0A;
-  --text:rgba(255,255,255,0.94);
-  --text-2:rgba(255,255,255,0.62);
-  --text-3:rgba(255,255,255,0.42);
-
-  --glass-border:rgba(255,255,255,0.18);
-  --glass-border-soft:rgba(255,255,255,0.10);
-
-  --bubble-in:#2E2D33;
-  --bubble-out-a:#2F8BFF;
-  --bubble-out-b:#0B6CFF;
-
-  --spring:cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease:cubic-bezier(0.22, 0.68, 0.4, 1);
-}
-
-html{
-  scroll-padding-top:env(safe-area-inset-top,0px);
-  scroll-behavior:smooth;
-  background:#050710;
-}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;
+--amber:#FF9F0A;--text:rgba(255,255,255,.94);--text-2:rgba(255,255,255,.62);--text-3:rgba(255,255,255,.42);
+--glass-border:rgba(255,255,255,.18);--glass-border-soft:rgba(255,255,255,.10);--bubble-in:#2E2D33;--bubble-out-a:#2F8BFF;--bubble-out-b:#0B6CFF;
+--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,.68,.4,1)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;background:#050710}
 *{box-sizing:border-box}
-
-body{
-  margin:0;color:var(--text);
-  font-family:Inter,-apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif;
-  min-height:100%;position:relative;overflow-x:hidden;
-  background:radial-gradient(140% 100% at 50% -20%, #101828 0%, #070a14 45%, #050710 100%);
-  overscroll-behavior-y:contain;
-  -webkit-font-smoothing:antialiased;
-  -webkit-tap-highlight-color:transparent;
-}
-
-/* =========================================================
-   2. AMBIENT AURORA
-   ========================================================= */
-body:before{
-  content:"";position:fixed;inset:-15%;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(38% 30% at 18% 16%, rgba(74,158,255,0.24) 0%, transparent 78%),
-    radial-gradient(34% 28% at 82% 12%, rgba(167,139,250,0.20) 0%, transparent 78%),
-    radial-gradient(40% 32% at 20% 88%, rgba(255,107,157,0.16) 0%, transparent 78%),
-    radial-gradient(36% 30% at 84% 84%, rgba(255,159,10,0.18) 0%, transparent 78%);
-  animation:auroraDrift 36s ease-in-out infinite alternate;
-  will-change:transform;
-  contain:layout paint;
-}
-body:after{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.28;
-  background:
-    radial-gradient(340px 340px at 80% 32%, rgba(255,255,255,0.10), transparent 72%),
-    radial-gradient(400px 400px at 18% 68%, rgba(255,255,255,0.08), transparent 72%);
-  animation:orbFloat 24s ease-in-out infinite alternate;
-  will-change:transform;
-  contain:layout paint;
-}
-@keyframes auroraDrift{
-  0%{transform:translate3d(0,0,0) scale(1)}
-  55%{transform:translate3d(2%,-3%,0) scale(1.06)}
-  100%{transform:translate3d(-2%,2%,0) scale(1)}
-}
-@keyframes orbFloat{
-  0%{transform:translate3d(0,0,0)}
-  100%{transform:translate3d(-2%,1.5%,0)}
-}
-
+body{margin:0;color:var(--text);font-family:Inter,-apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif;min-height:100%;position:relative;overflow-x:hidden;background:radial-gradient(140% 100% at 50% -20%,#101828 0%,#070a14 45%,#050710 100%);overscroll-behavior-y:contain;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body:before{content:"";position:fixed;inset:-15%;z-index:0;pointer-events:none;background:radial-gradient(38% 30% at 18% 16%,rgba(74,158,255,.24) 0%,transparent 78%),radial-gradient(34% 28% at 82% 12%,rgba(167,139,250,.20) 0%,transparent 78%),radial-gradient(40% 32% at 20% 88%,rgba(255,107,157,.16) 0%,transparent 78%),radial-gradient(36% 30% at 84% 84%,rgba(255,159,10,.18) 0%,transparent 78%);animation:auroraDrift 36s ease-in-out infinite alternate;will-change:transform;contain:layout paint}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.28;background:radial-gradient(340px 340px at 80% 32%,rgba(255,255,255,.10),transparent 72%),radial-gradient(400px 400px at 18% 68%,rgba(255,255,255,.08),transparent 72%);animation:orbFloat 24s ease-in-out infinite alternate;will-change:transform;contain:layout paint}
+@keyframes auroraDrift{0%{transform:translate3d(0,0,0) scale(1)}55%{transform:translate3d(2%,-3%,0) scale(1.06)}100%{transform:translate3d(-2%,2%,0) scale(1)}}
+@keyframes orbFloat{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-2%,1.5%,0)}}
 .wrap{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:32px 16px 56px}
-
-/* =========================================================
-   3. BRAND & LOGO
-   ========================================================= */
 .brand{display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-left:4px}
-.mark{
-  width:46px;height:46px;border-radius:16px;flex-shrink:0;
-  display:grid;place-items:center;font-weight:800;font-size:16px;color:#3a1f00;
-  position:relative;overflow:hidden;
-  background:
-    linear-gradient(180deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.10) 22%, transparent 55%),
-    linear-gradient(150deg, #FFD28F, #FF9F0A 55%, #FF7A00);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255,255,255,0.95),
-    inset 0 -2px 8px rgba(180,70,0,0.40),
-    0 8px 24px -6px rgba(255,140,60,0.55),
-    0 2px 6px rgba(0,0,0,0.25);
-}
-.mark:after{
-  content:"";position:absolute;top:0;left:-60%;
-  width:200%;height:100%;border-radius:inherit;
-  background:linear-gradient(115deg, transparent 42%, rgba(255,255,255,0.55) 50%, transparent 58%);
-  animation:sheenSlide 7s linear infinite;
-  mix-blend-mode:screen;opacity:.7;
-  will-change:transform;
-}
-.brand h1{font-size:17px;font-weight:700;margin:0;letter-spacing:-0.2px}
-.brand p{margin:2px 0 0;font-size:12.5px;color:var(--text-2);letter-spacing:-0.1px}
-
-@keyframes sheenSlide{
-  0%{transform:translateX(-100%)}
-  100%{transform:translateX(100%)}
-}
-
-/* =========================================================
-   4. PANEL LIQUID GLASS
-   ========================================================= */
-.panel{
-  position:relative;overflow:hidden;isolation:isolate;
-  padding:22px;border-radius:32px;
-  background:linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.06) 42%, rgba(255,255,255,0.03) 100%);
-  -webkit-backdrop-filter:blur(20px) saturate(180%);
-  backdrop-filter:blur(20px) saturate(180%);
-  border:1px solid var(--glass-border);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255,255,255,0.42),
-    inset 0 -1px 1px rgba(0,0,0,0.28),
-    inset 1px 0 0 rgba(255,255,255,0.06),
-    inset -1px 0 0 rgba(255,255,255,0.06),
-    0 28px 70px -14px rgba(0,0,0,0.75),
-    0 8px 28px rgba(0,0,0,0.35);
-}
-.panel > *{position:relative;z-index:1}
-.panel:before{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
-  background:
-    radial-gradient(120% 55% at 0% 0%, rgba(255,255,255,0.14), transparent 55%),
-    radial-gradient(110% 70% at 100% 100%, rgba(255,159,10,0.10), transparent 60%),
-    radial-gradient(90% 55% at 100% 0%, rgba(74,158,255,0.10), transparent 60%);
-}
-.panel:after{
-  content:"";position:absolute;top:0;left:-50%;
-  width:200%;height:100%;border-radius:inherit;
-  background:linear-gradient(115deg, transparent 42%, rgba(255,255,255,0.08) 50%, transparent 58%);
-  animation:sheenSlide 12s linear infinite;
-  pointer-events:none;z-index:0;
-  mix-blend-mode:screen;
-  will-change:transform;
-}
-
-/* =========================================================
-   5. FORM INPUT & LABEL
-   ========================================================= */
-.section-label{
-  display:inline-flex;align-items:center;gap:8px;
-  margin:0 0 16px;padding:6px 13px 6px 11px;border-radius:99px;
-  font-size:10.5px;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;
-  color:rgba(255,235,205,0.95);
-  background:linear-gradient(180deg, rgba(255,220,180,0.16), rgba(255,180,120,0.06)), rgba(255,159,10,0.08);
-  border:1px solid rgba(255,180,100,0.32);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,0.35), 0 4px 14px rgba(255,140,60,0.18);
-}
-.section-label:before{
-  content:"";width:6px;height:6px;border-radius:50%;
-  background:var(--amber);
-  box-shadow:0 0 8px var(--amber);
-}
-
-.row{display:flex;gap:10px}
-.row .field{flex:1}
-.field{margin-bottom:14px}
-.field:last-child{margin-bottom:0}
-
-label{
-  display:block;font-size:11.5px;color:var(--text-2);
-  margin:0 0 7px 4px;font-weight:600;letter-spacing:-0.05px;
-}
-
-input,select,textarea{
-  width:100%;
-  border:1px solid var(--glass-border-soft);
-  border-radius:14px;
-  padding:12px 14px;
-  font-size:16px;font-family:inherit;color:var(--text);
-  outline:none;letter-spacing:-0.1px;
-  background:linear-gradient(180deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.05) 100%);
-  box-shadow:inset 0 1px 2px rgba(0,0,0,0.30), inset 0 -1px 0 rgba(255,255,255,0.05);
-  transition:border-color .15s var(--ease), background .15s var(--ease), box-shadow .15s var(--ease);
-  -webkit-appearance:none;
-}
-input::placeholder,textarea::placeholder{color:rgba(255,255,255,0.32)}
-input:focus,select:focus,textarea:focus{
-  border-color:rgba(255,180,100,0.55);
-  background:linear-gradient(180deg, rgba(255,180,100,0.15) 0%, rgba(255,180,100,0.05) 100%);
-  box-shadow:inset 0 1px 2px rgba(0,0,0,0.30), inset 0 0 0 1px rgba(255,200,130,0.20), 0 0 0 3px rgba(255,159,10,0.16);
-}
-textarea{
-  resize:vertical;min-height:78px;line-height:1.45;
-  scrollbar-width:none;-ms-overflow-style:none;
-}
+.mark{width:46px;height:46px;border-radius:16px;flex-shrink:0;display:grid;place-items:center;font-weight:800;font-size:16px;color:#3a1f00;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.90) 0%,rgba(255,255,255,.10) 22%,transparent 55%),linear-gradient(150deg,#FFD28F,#FF9F0A 55%,#FF7A00);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -2px 8px rgba(180,70,0,.40),0 8px 24px -6px rgba(255,140,60,.55),0 2px 6px rgba(0,0,0,.25)}
+.mark:after{content:"";position:absolute;top:0;left:-60%;width:200%;height:100%;border-radius:inherit;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);animation:sheenSlide 7s linear infinite;mix-blend-mode:screen;opacity:.7;will-change:transform}
+.brand h1{font-size:17px;font-weight:700;margin:0;letter-spacing:-.2px}
+.brand p{margin:2px 0 0;font-size:12.5px;color:var(--text-2);letter-spacing:-.1px}
+@keyframes sheenSlide{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.panel{position:relative;overflow:hidden;isolation:isolate;padding:22px;border-radius:32px;background:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.06) 42%,rgba(255,255,255,.03) 100%);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--glass-border);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),inset 0 -1px 1px rgba(0,0,0,.28),inset 1px 0 0 rgba(255,255,255,.06),inset -1px 0 0 rgba(255,255,255,.06),0 28px 70px -14px rgba(0,0,0,.75),0 8px 28px rgba(0,0,0,.35)}
+.panel>*{position:relative;z-index:1}
+.panel:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:radial-gradient(120% 55% at 0% 0%,rgba(255,255,255,.14),transparent 55%),radial-gradient(110% 70% at 100% 100%,rgba(255,159,10,.10),transparent 60%),radial-gradient(90% 55% at 100% 0%,rgba(74,158,255,.10),transparent 60%)}
+.panel:after{content:"";position:absolute;top:0;left:-50%;width:200%;height:100%;border-radius:inherit;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.08) 50%,transparent 58%);animation:sheenSlide 12s linear infinite;pointer-events:none;z-index:0;mix-blend-mode:screen;will-change:transform}
+.section-label{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:6px 13px 6px 11px;border-radius:99px;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:rgba(255,235,205,.95);background:linear-gradient(180deg,rgba(255,220,180,.16),rgba(255,180,120,.06)),rgba(255,159,10,.08);border:1px solid rgba(255,180,100,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(255,140,60,.18)}
+.section-label:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.row{display:flex;gap:10px}.row .field{flex:1}.field{margin-bottom:14px}.field:last-child{margin-bottom:0}
+label{display:block;font-size:11.5px;color:var(--text-2);margin:0 0 7px 4px;font-weight:600;letter-spacing:-.05px}
+input,select,textarea{width:100%;border:1px solid var(--glass-border-soft);border-radius:14px;padding:12px 14px;font-size:16px;font-family:inherit;color:var(--text);outline:none;letter-spacing:-.1px;background:linear-gradient(180deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.05) 100%);box-shadow:inset 0 1px 2px rgba(0,0,0,.30),inset 0 -1px 0 rgba(255,255,255,.05);transition:border-color .15s var(--ease),background .15s var(--ease),box-shadow .15s var(--ease);-webkit-appearance:none}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.32)}
+input:focus,select:focus,textarea:focus{border-color:rgba(255,180,100,.55);background:linear-gradient(180deg,rgba(255,180,100,.15) 0%,rgba(255,180,100,.05) 100%);box-shadow:inset 0 1px 2px rgba(0,0,0,.30),inset 0 0 0 1px rgba(255,200,130,.20),0 0 0 3px rgba(255,159,10,.16)}
+textarea{resize:vertical;min-height:78px;line-height:1.45;scrollbar-width:none;-ms-overflow-style:none}
 textarea::-webkit-scrollbar{width:0;height:0;display:none}
-
-select{
-  background-image:linear-gradient(45deg,transparent 50%,rgba(255,255,255,0.5) 50%), linear-gradient(135deg,rgba(255,255,255,0.5) 50%,transparent 50%);
-  background-position:calc(100% - 18px) center, calc(100% - 13px) center;
-  background-size:5px 5px,5px 5px;
-  background-repeat:no-repeat;padding-right:36px;
-}
+select{background-image:linear-gradient(45deg,transparent 50%,rgba(255,255,255,.5) 50%),linear-gradient(135deg,rgba(255,255,255,.5) 50%,transparent 50%);background-position:calc(100% - 18px) center,calc(100% - 13px) center;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:36px}
 select option{background:#0d1220;color:var(--text)}
-
-input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 input[type="number"]{-moz-appearance:textfield}
-
-.timerow{display:flex;gap:8px}
-.timerow input{flex:1}
-
-/* =========================================================
-   6. TOMBOL
-   ========================================================= */
-.nowbtn{
-  flex-shrink:0;
-  border:1px solid var(--glass-border);
-  background:linear-gradient(180deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.06) 100%);
-  color:var(--text);border-radius:99px;
-  padding:0 18px;font-size:12.5px;font-weight:700;cursor:pointer;
-  letter-spacing:-0.05px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,0.40),inset 0 -1px 0 rgba(0,0,0,0.22),0 4px 14px rgba(0,0,0,0.28);
-  transition:background .15s var(--ease), transform .18s var(--spring);
-  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
-}
-.nowbtn:hover{background:linear-gradient(180deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.08) 100%)}
-.nowbtn:active{transform:scale(0.94);background:linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.10) 100%)}
-
-button.generate,.enterBtn,.dlBtn{
-  position:relative;overflow:hidden;
-  border:1px solid rgba(255,200,140,0.55);border-radius:99px;
-  color:#3a1f00;font-weight:800;letter-spacing:0.1px;cursor:pointer;
-  background:linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.18) 20%, rgba(255,255,255,0.00) 40%), linear-gradient(160deg, #FFC978 0%, #FF9F0A 48%, #FF7A00 100%);
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.95),inset 0 -2px 8px rgba(180,70,0,0.40),inset 0 0 12px rgba(255,220,150,0.30),0 12px 32px -8px rgba(255,140,60,0.60),0 2px 8px rgba(0,0,0,0.28);
-  touch-action:manipulation;-webkit-tap-highlight-color:transparent;isolation:isolate;
-}
-button.generate{width:100%;padding:15px;font-size:15px;margin-top:18px;}
-button.generate > span,.enterBtn > span,.dlBtn > span{position:relative;z-index:2;pointer-events:none;}
-.dlBtn{padding:14px 28px;font-size:14px;display:inline-flex;align-items:center;gap:9px;}
+.timerow{display:flex;gap:8px}.timerow input{flex:1}
+.nowbtn{flex-shrink:0;border:1px solid var(--glass-border);background:linear-gradient(180deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.06) 100%);color:var(--text);border-radius:99px;padding:0 18px;font-size:12.5px;font-weight:700;cursor:pointer;letter-spacing:-.05px;box-shadow:inset 0 1px 0 rgba(255,255,255,.40),inset 0 -1px 0 rgba(0,0,0,.22),0 4px 14px rgba(0,0,0,.28);transition:background .15s var(--ease),transform .18s var(--spring);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.nowbtn:hover{background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.08) 100%)}
+.nowbtn:active{transform:scale(.94);background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.10) 100%)}
+button.generate,.enterBtn,.dlBtn{position:relative;overflow:hidden;border:1px solid rgba(255,200,140,.55);border-radius:99px;color:#3a1f00;font-weight:800;letter-spacing:.1px;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.18) 20%,rgba(255,255,255,0) 40%),linear-gradient(160deg,#FFC978 0%,#FF9F0A 48%,#FF7A00 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -2px 8px rgba(180,70,0,.40),inset 0 0 12px rgba(255,220,150,.30),0 12px 32px -8px rgba(255,140,60,.60),0 2px 8px rgba(0,0,0,.28);touch-action:manipulation;-webkit-tap-highlight-color:transparent;isolation:isolate}
+button.generate{width:100%;padding:15px;font-size:15px;margin-top:18px}
+button.generate>span,.enterBtn>span,.dlBtn>span{position:relative;z-index:2;pointer-events:none}
+.dlBtn{padding:14px 28px;font-size:14px;display:inline-flex;align-items:center;gap:9px}
 .enterBtn{padding:15px 40px;font-size:15px}
-
-/* =========================================================
-   7. EFEK ANIMASI KLIK
-   ========================================================= */
-.has-ripple{position:relative;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
-.ripple{
-  position:absolute;border-radius:50%;pointer-events:none;z-index:1;
-  background:radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.55) 30%, rgba(255,235,200,0.20) 60%, transparent 78%);
-  transform:translate3d(-50%,-50%,0) scale(0);
-  left:var(--rx, 0px);top:var(--ry, 0px);opacity:.95;
-  animation:rippleOut .45s var(--ease) forwards;
-  mix-blend-mode:screen;will-change:transform,opacity;contain:layout paint;
-}
+.has-ripple{position:relative;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 30%,rgba(255,235,200,.20) 60%,transparent 78%);transform:translate3d(-50%,-50%,0) scale(0);left:var(--rx,0px);top:var(--ry,0px);opacity:.95;animation:rippleOut .45s var(--ease) forwards;mix-blend-mode:screen;will-change:transform,opacity;contain:layout paint}
 @keyframes rippleOut{0%{transform:translate3d(-50%,-50%,0) scale(0);opacity:.95}60%{opacity:.5}100%{transform:translate3d(-50%,-50%,0) scale(1);opacity:0}}
-
-.glowBurst{
-  position:fixed;pointer-events:none;z-index:9998;border-radius:50%;
-  background:radial-gradient(circle, rgba(255,220,180,0.75) 0%, rgba(255,159,10,0.45) 28%, rgba(255,159,10,0.12) 55%, transparent 75%);
-  transform:translate3d(-50%,-50%,0) scale(0.4);opacity:0.9;
-  animation:glowBurstOut .42s var(--ease) forwards;
-  will-change:transform,opacity;contain:layout paint;
-}
-@keyframes glowBurstOut{0%{transform:translate3d(-50%,-50%,0) scale(0.4);opacity:0.9}55%{opacity:0.45}100%{transform:translate3d(-50%,-50%,0) scale(1.8);opacity:0}}
-
-.bursting{animation:pressBounce .32s var(--spring);will-change:transform;}
+.glowBurst{position:fixed;pointer-events:none;z-index:9998;border-radius:50%;background:radial-gradient(circle,rgba(255,220,180,.75) 0%,rgba(255,159,10,.45) 28%,rgba(255,159,10,.12) 55%,transparent 75%);transform:translate3d(-50%,-50%,0) scale(.4);opacity:.9;animation:glowBurstOut .42s var(--ease) forwards;will-change:transform,opacity;contain:layout paint}
+@keyframes glowBurstOut{0%{transform:translate3d(-50%,-50%,0) scale(.4);opacity:.9}55%{opacity:.45}100%{transform:translate3d(-50%,-50%,0) scale(1.8);opacity:0}}
+.bursting{animation:pressBounce .32s var(--spring);will-change:transform}
 @keyframes pressBounce{0%{transform:scale(1)}25%{transform:scale(.94)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
-
-/* =========================================================
-   8. MOCKUP HP (Preview)
-   ========================================================= */
-.resultTitle{
-  display:flex;align-items:center;justify-content:center;gap:12px;
-  color:var(--text-2);font-size:10.5px;font-weight:800;text-transform:uppercase;
-  letter-spacing:1.2px;margin:38px 0 18px;
-}
-.resultTitle:before,.resultTitle:after{content:"";height:1px;width:44px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.18));}
-.resultTitle:after{background:linear-gradient(90deg,rgba(255,255,255,0.18),transparent)}
-
+.resultTitle{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--text-2);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;margin:38px 0 18px}
+.resultTitle:before,.resultTitle:after{content:"";height:1px;width:44px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18))}
+.resultTitle:after{background:linear-gradient(90deg,rgba(255,255,255,.18),transparent)}
 .phoneOuter{display:flex;justify-content:center}
-.phone{
-  width:100%;max-width:300px;border-radius:38px;padding:8px;
-  background:linear-gradient(165deg, #2b2c35 0%, #0b0c10 55%, #050508 100%);
-  box-shadow:0 40px 90px -20px rgba(0,0,0,0.9),0 0 0 1px rgba(255,255,255,0.10),0 0 40px -8px rgba(120,140,255,0.20),inset 0 1px 0 rgba(255,255,255,0.18),inset 0 -1px 0 rgba(255,255,255,0.05);
-  position:relative;contain:layout style;
-}
-
-.screen{
-  background:linear-gradient(180deg, #050508 0%, #000000 100%);
-  border-radius:30px;overflow:hidden;position:relative;
-}
-
+.phone{width:100%;max-width:300px;border-radius:38px;padding:8px;background:linear-gradient(165deg,#2b2c35 0%,#0b0c10 55%,#050508 100%);box-shadow:0 40px 90px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.10),0 0 40px -8px rgba(120,140,255,.20),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.05);position:relative;contain:layout style}
+.screen{background:linear-gradient(180deg,#000 0%,#07080b 100%);border-radius:30px;overflow:hidden;position:relative}
+.screen:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.85;background:radial-gradient(circle at 18% 25%,rgba(85,86,95,.55) 0%,transparent 55%),radial-gradient(circle at 75% 20%,rgba(60,61,71,.55) 0%,transparent 60%),radial-gradient(circle at 40% 90%,rgba(44,45,53,.55) 0%,transparent 55%)}
 .notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:84px;height:22px;background:#000;border-radius:14px;z-index:5}
 .homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:96px;height:4px;background:#fff;border-radius:3px;opacity:.85;z-index:5}
-
-.status{display:flex;justify-content:space-between;align-items:center;padding:20px 18px 4px;font-size:11px;font-weight:600;color:#fff;}
+.status{display:flex;justify-content:space-between;align-items:center;padding:20px 18px 4px;font-size:11px;font-weight:600;color:#fff;position:relative;z-index:1}
 .status .time{font-variant-numeric:tabular-nums;font-size:9.5px}
 .stat-right{display:flex;align-items:center;gap:2.5px;font-size:9.5px;max-width:135px}
-.wifi{display:block;margin:0 1px}
-.sigbars{display:block}
-.batt{display:flex;align-items:center}
-.battshell{position:relative;width:26px;height:11px;border:0.9px solid #fff;border-radius:2.5px;overflow:hidden}
+.wifi{display:block;margin:0 1px}.sigbars{display:block}.batt{display:flex;align-items:center}
+.battshell{position:relative;width:26px;height:11px;border:.9px solid #fff;border-radius:2.5px;overflow:hidden}
 .battshell:after{content:"";position:absolute;right:-2.2px;top:3px;width:1.2px;height:5px;background:#fff;border-radius:0 1px 1px 0}
 .battfill{position:absolute;inset:1px;border-radius:1.5px}
 .battnum{position:relative;z-index:1;height:100%;display:flex;align-items:center;justify-content:center;font-size:7.5px;font-weight:800;letter-spacing:-.2px}
-
-.contact{text-align:center;padding:2px 0 10px;border-bottom:1px solid #ffffff12;}
-.contact .av{
-  width:30px;height:30px;border-radius:50%;margin:0 auto 4px;display:grid;place-items:center;
-  font-size:12px;font-weight:700;color:#e6e6ee;
-  background:linear-gradient(150deg, #4a4d5a, #23242b);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,0.22), 0 4px 10px rgba(0,0,0,0.4);
-  overflow:hidden;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Inter,sans-serif;line-height:1;
-}
+.contact{text-align:center;padding:2px 0 10px;border-bottom:1px solid #ffffff12;position:relative;z-index:1}
+.contact .av{width:30px;height:30px;border-radius:50%;margin:0 auto 4px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#e6e6ee;background:linear-gradient(150deg,#4a4d5a,#23242b);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 10px rgba(0,0,0,.4);overflow:hidden;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Inter,sans-serif;line-height:1}
 .contact .nm{font-size:11px;color:#c9c9d1;font-weight:600}
-
-.chat{
-  min-height:290px;max-height:520px;overflow-y:auto;overflow-x:hidden;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width:none;-ms-overflow-style:none;
-  padding:30px 14px 30px;position:relative;display:flex;flex-direction:column;
-}
+.chat{min-height:290px;max-height:520px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:30px 14px;position:relative;display:flex;flex-direction:column;z-index:1}
 .chat::-webkit-scrollbar{width:0;height:0;display:none}
-
-.tapback{
-  position:relative;z-index:1;align-self:flex-start;display:flex;align-items:center;gap:7px;
-  border-radius:22px;padding:5px 9px;margin-bottom:10px;
-  background:linear-gradient(150deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06));
-  -webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);
-  border:1px solid rgba(255,255,255,0.16);
-  box-shadow:0 10px 26px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.35),inset 0 -1px 0 rgba(255,255,255,0.06);
-  flex-shrink:0;
-}
-.tbEmoji{font-size:14px;transition:transform .12s;cursor:default}
-.tbEmoji.sel{transform:scale(1.35)}
-.tbMore{width:16px;height:16px;border-radius:50%;line-height:1;background:rgba(255,255,255,0.22);color:#fff;font-size:11px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.3);}
-
-.bubbleWrap{position:relative;z-index:1;display:inline-block;max-width:90%;align-self:flex-start;flex-shrink:0;}
+.tapback{position:relative;z-index:1;align-self:flex-start;display:flex;align-items:center;gap:7px;border-radius:22px;padding:5px 9px;margin-bottom:10px;background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06);flex-shrink:0}
+.tbEmoji{font-size:14px;transition:transform .12s;cursor:default}.tbEmoji.sel{transform:scale(1.35)}
+.tbMore{width:16px;height:16px;border-radius:50%;line-height:1;background:rgba(255,255,255,.22);color:#fff;font-size:11px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.bubbleWrap{position:relative;z-index:1;display:inline-block;max-width:90%;align-self:flex-start;flex-shrink:0;will-change:transform}
 .bubbleWrap.out{align-self:flex-end;margin-top:8px}
-
-.msg{position:relative;padding:8px 12px;border-radius:18px;font-size:12.5px;line-height:1.32;color:#fff;margin-top:0;word-break:break-word;overflow-wrap:anywhere;}
-.msg.in{background:var(--bubble-in);border-bottom-left-radius:5px;box-shadow:0 4px 14px rgba(0,0,0,0.35)}
-.msg.out{background:linear-gradient(135deg,var(--bubble-out-a),var(--bubble-out-b));border-bottom-right-radius:5px;box-shadow:0 6px 18px rgba(11,108,255,0.4), inset 0 1px 0 rgba(255,255,255,0.28);}
+.msg{position:relative;padding:8px 12px;border-radius:18px;font-size:12.5px;line-height:1.32;color:#fff;margin-top:0;word-break:break-word;overflow-wrap:anywhere}
+.msg span{white-space:pre-wrap}
+.msg.in{background:var(--bubble-in);border-bottom-left-radius:5px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.msg.out{background:linear-gradient(135deg,var(--bubble-out-a),var(--bubble-out-b));border-bottom-right-radius:5px;box-shadow:0 6px 18px rgba(11,108,255,.4),inset 0 1px 0 rgba(255,255,255,.28)}
 .time2{font-size:10.5px;color:#8a8a92;text-align:right;margin:4px 2px 0;flex-shrink:0}
-
-.menu{
-  position:relative;z-index:1;align-self:flex-start;max-width:80%;margin:14px 0 0;
-  border-radius:16px;overflow:hidden;
-  background:linear-gradient(150deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05));
-  -webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);
-  border:1px solid rgba(255,255,255,0.14);
-  box-shadow:0 14px 34px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.28);
-  flex-shrink:0;
-}
-.menu div{padding:7px 11px;font-size:11px;color:#f1f1f4;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.08);}
-.menu div:last-child{border:0}
-.menu div.danger{color:#ff6b66}
-.menu div span{display:flex;align-items:center;justify-content:center;}
-.menu2{margin-top:9px}
-
-/* =========================================================
-   9. FOOTER & LANDING
-   ========================================================= */
-.taphint{font-size:11px;color:var(--text-3);text-align:center;margin-top:20px;letter-spacing:-0.05px}
-.dlWrap{text-align:center;margin-top:14px;position:relative;z-index:2;}
-.foot{text-align:center;margin-top:36px}
-.foot .credit{font-size:11.5px;color:var(--text-2);font-weight:700;letter-spacing:0.1px}
-.foot .note{font-size:11px;color:var(--text-3);margin-top:6px;line-height:1.5}
-
-.landing{
-  position:relative;z-index:1;min-height:100vh;min-height:100dvh;
-  display:flex;align-items:center;justify-content:center;
-  padding:24px;transition:opacity .22s var(--ease), transform .22s var(--ease);will-change:opacity,transform;
-}
-.landingInner{text-align:center;transform:translateY(-14%);display:flex;flex-direction:column;align-items:center;gap:28px;}
+.menu{position:relative;z-index:1;align-self:flex-start;max-width:80%;margin:14px 0 0;border-radius:16px;overflow:hidden;background:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.05));-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.28);flex-shrink:0}
+.menu div{padding:7px 11px;font-size:11px;color:#f1f1f4;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.menu div:last-child{border:0}.menu div.danger{color:#ff6b66}.menu div span{display:flex;align-items:center;justify-content:center}.menu2{margin-top:9px}
+.taphint{font-size:11px;color:var(--text-3);text-align:center;margin-top:20px;letter-spacing:-.05px}
+.dlWrap{text-align:center;margin-top:14px;position:relative;z-index:2}
+.foot{text-align:center;margin-top:36px}.foot .credit{font-size:11.5px;color:var(--text-2);font-weight:700;letter-spacing:.1px}.foot .note{font-size:11px;color:var(--text-3);margin-top:6px;line-height:1.5}
+.landing{position:relative;z-index:1;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .22s var(--ease),transform .22s var(--ease);will-change:opacity,transform}
+.landingInner{text-align:center;transform:translateY(-14%);display:flex;flex-direction:column;align-items:center;gap:28px}
 .landingMark{width:60px;height:60px;border-radius:20px;font-size:21px;margin:0}
-
-.landingCard{
-  position:relative;overflow:hidden;isolation:isolate;
-  padding:36px 28px;border-radius:36px;
-  background:linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.06) 45%, rgba(255,255,255,0.03) 100%);
-  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
-  border:1px solid rgba(255,255,255,0.22);
-  box-shadow:inset 0 2px 0 rgba(255,255,255,0.48),inset 0 -1px 1px rgba(0,0,0,0.32),inset 1px 0 0 rgba(255,255,255,0.08),inset -1px 0 0 rgba(255,255,255,0.08),0 40px 90px -20px rgba(0,0,0,0.85),0 12px 32px rgba(0,0,0,0.40);
-}
-.landingCard:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(130% 65% at 0% 0%, rgba(255,255,255,0.22), transparent 55%),radial-gradient(110% 80% at 100% 100%, rgba(167,243,208,0.16), transparent 60%),radial-gradient(90% 60% at 100% 0%, rgba(186,230,253,0.18), transparent 60%);}
-
+.landingCard{position:relative;overflow:hidden;isolation:isolate;padding:36px 28px;border-radius:36px;background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.06) 45%,rgba(255,255,255,.03) 100%);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 2px 0 rgba(255,255,255,.48),inset 0 -1px 1px rgba(0,0,0,.32),inset 1px 0 0 rgba(255,255,255,.08),inset -1px 0 0 rgba(255,255,255,.08),0 40px 90px -20px rgba(0,0,0,.85),0 12px 32px rgba(0,0,0,.40)}
+.landingCard:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(130% 65% at 0% 0%,rgba(255,255,255,.22),transparent 55%),radial-gradient(110% 80% at 100% 100%,rgba(167,243,208,.16),transparent 60%),radial-gradient(90% 60% at 100% 0%,rgba(186,230,253,.18),transparent 60%)}
 .heroWrap{position:relative;display:inline-block;isolation:isolate}
-.heroWrap::before{content:"";position:absolute;inset:-40px;background:radial-gradient(ellipse 65% 50% at 50% 45%, rgba(167,243,208,0.32), transparent 72%),radial-gradient(ellipse 45% 35% at 35% 65%, rgba(147,197,253,0.26), transparent 72%),radial-gradient(ellipse 50% 40% at 65% 35%, rgba(199,210,254,0.22), transparent 72%);z-index:-1;pointer-events:none;contain:layout paint;}
-.heroTitle{margin:0;position:relative;z-index:1;font-size:26px;font-weight:800;line-height:1.28;letter-spacing:-0.4px;background:linear-gradient(115deg, #ffffff 0%, #e0f2fe 20%, #bae6fd 38%, #a7f3d0 58%, #c7d2fe 78%, #ffffff 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:heroShimmer 14s ease-in-out infinite;will-change:background-position;}
+.heroWrap::before{content:"";position:absolute;inset:-40px;background:radial-gradient(ellipse 65% 50% at 50% 45%,rgba(167,243,208,.32),transparent 72%),radial-gradient(ellipse 45% 35% at 35% 65%,rgba(147,197,253,.26),transparent 72%),radial-gradient(ellipse 50% 40% at 65% 35%,rgba(199,210,254,.22),transparent 72%);z-index:-1;pointer-events:none;contain:layout paint}
+.heroTitle{margin:0;position:relative;z-index:1;font-size:26px;font-weight:800;line-height:1.28;letter-spacing:-.4px;background:linear-gradient(115deg,#fff 0%,#e0f2fe 20%,#bae6fd 38%,#a7f3d0 58%,#c7d2fe 78%,#fff 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:heroShimmer 14s ease-in-out infinite;will-change:background-position}
 @keyframes heroShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-
-/* =========================================================
-   10. MEDIA QUERY & AKSESIBILITAS
-   ========================================================= */
-@media (max-width:360px){
-  .wrap{padding:24px 12px 48px}.panel{padding:18px;border-radius:26px}.row{gap:6px}.nowbtn{padding:0 12px;font-size:12px}
-  button.generate{font-size:14px;padding:13px}.landingInner{transform:translateY(-8%)}.heroTitle{font-size:22px}
-  .enterBtn{padding:14px 32px;font-size:14px}.dlBtn{padding:12px 22px;font-size:13px}
-}
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
-}
-@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
-  .panel{background:rgba(22,26,38,0.94)}.landingCard{background:rgba(22,26,38,0.96)}input,select,textarea{background:rgba(255,255,255,0.10)}.nowbtn{background:rgba(255,255,255,0.12)}.tapback,.menu{background:rgba(60,60,70,0.92)}
-}
-
-/* =========================================================
-   11. FIX BUG HTML2CANVAS
-   ========================================================= */
-body.is-capturing .dlWrap,body.is-capturing .taphint {visibility: hidden !important;opacity: 0 !important;}
-body.is-capturing .glowWrap::before { display: none !important; }
-body.is-capturing .dlBtn { animation: none !important;transform: none !important;isolation: auto !important; }
-body.is-capturing .tapback,body.is-capturing .menu {backdrop-filter: none !important;-webkit-backdrop-filter: none !important;background: rgba(45, 45, 55, 0.95) !important;}
-</style>
-</head>
-<body>
-
-<div class="landing" id="landing">
-  <div class="landingInner">
-    <div class="mark landingMark">SV</div>
-    <div class="landingCard">
-      <div class="heroWrap">
-        <h1 class="heroTitle">Welcome To<br>SXVV Chat Generator</h1>
-      </div>
-    </div>
-    <div class="glowWrap">
-      <button class="enterBtn has-ripple" id="enterBtn" onclick="handleEnter(event)">
-        <span>MASUK</span>
-      </button>
-    </div>
-  </div>
-</div>
-
-<div class="wrap" id="mainApp" style="display:none">
-
-  <div class="brand">
-    <div class="mark">SV</div>
-    <div>
-      <h1>SXVV Chat Generator</h1>
-      <p>Buat mockup tampilan chat iOS</p>
-    </div>
-  </div>
-
-  <div class="panel">
-    <p class="section-label">Status bar</p>
-    <div class="row">
-      <div class="field">
-        <label>Baterai</label>
-        <input id="battery" type="number" min="1" max="100" value="88" inputmode="numeric" autocomplete="off" oninput="scheduleGenerate()" onblur="clampBattery()" onwheel="this.blur()">
-      </div>
-      <div class="field">
-        <label>Sinyal</label>
-        <select id="signal" oninput="scheduleGenerate()">
-          <option>5G</option><option selected>LTE</option><option>4G</option><option>3G</option><option>Wi-Fi</option><option>SOS</option>
-        </select>
-      </div>
-    </div>
-    <div class="row">
-      <div class="field">
-        <label>Provider</label>
-        <input id="provider" value="Indosat" maxlength="40" autocomplete="off" oninput="scheduleGenerate()">
-      </div>
-      <div class="field">
-        <label>Jam</label>
-        <div class="timerow">
-          <input id="time" value="11:11" maxlength="5" autocomplete="off" oninput="handleTimeInput()" onblur="handleTimeBlur()">
-          <button class="nowbtn" type="button" onclick="useNow()">Now</button>
-        </div>
-      </div>
-    </div>
-
-    <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent);margin:20px 0"></div>
-
-    <p class="section-label">Percakapan</p>
-    <div class="field">
-      <label>Nama kontak</label>
-      <input id="contact" value="Kontak" maxlength="40" autocomplete="off" oninput="scheduleGenerate()">
-    </div>
-    <div class="field">
-      <label>Pesan masuk</label>
-      <textarea id="message" maxlength="800" autocomplete="off" oninput="scheduleGenerate()">Tidak pernah menjadi bintang, tapi tak pernah dikenal karena terlalu terang</textarea>
-    </div>
-    <div class="field">
-      <label>Pesan balasan (opsional)</label>
-      <textarea id="reply" maxlength="800" autocomplete="off" oninput="scheduleGenerate()" placeholder="Kosongkan kalau gak perlu"></textarea>
-    </div>
-    <div class="field">
-      <label>Reaksi (tapback)</label>
-      <select id="reaction" oninput="scheduleGenerate()">
-        <option value="🔥" selected>🔥 Fire</option>
-        <option value="⚡">⚡ Zap</option>
-        <option value="🚀">🚀 Rocket</option>
-      </select>
-    </div>
-
-    <div class="row" style="margin-top:20px">
-      <button class="generate has-ripple" id="btnBuat" style="margin-top:0;flex:1" onclick="handleAction('buat', event)">
-        <span>Buat</span>
-      </button>
-      <button class="nowbtn has-ripple" id="btnReset" style="flex-shrink:0;padding:0 20px" type="button" onclick="handleAction('reset', event)">
-        <span>Reset</span>
-      </button>
-    </div>
-  </div>
-
-  <div class="resultTitle">Hasil</div>
-
-  <div class="phoneOuter">
-    <div class="phone" id="phonePreview">
-      <div class="screen">
-        <div class="notch"></div>
-        <div class="homebar"></div>
-        
-        <div class="status">
-          <span class="time" id="clock">11:11</span>
-          <div class="stat-right">
-            <span id="sigLabel" style="display:none"></span>
-            <span id="sosLabel" style="display:none;letter-spacing:.3px">SOS</span>
-            <svg class="sigbars" id="sigbars" viewBox="0 0 18 12" width="15" height="10"><rect x="0" y="7" width="3" height="5" rx="0.7" fill="#fff"/><rect x="5" y="5" width="3" height="7" rx="0.7" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="0.7" fill="#fff"/><rect x="15" y="1" width="3" height="11" rx="0.7" fill="#fff"/></svg>
-            <svg class="wifi" id="wifiIcon" viewBox="0 0 16 12" width="11" height="9"><path d="M8 10.4a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2zM4.9 7.2a4.6 4.6 0 0 1 6.2 0 .55.55 0 0 1-.75.8 3.5 3.5 0 0 0-4.7 0 .55.55 0 0 1-.75-.8zM2.6 4.6a8.2 8.2 0 0 1 10.8 0 .55.55 0 1 1-.73.82 7.1 7.1 0 0 0-9.34 0 .55.55 0 1 1-.73-.82z" fill="#fff"/></svg>
-            <span class="batt"><span class="battshell"><span class="battfill" id="battfill"></span><span class="battnum" id="battpct">88</span></span></span>
-          </div>
-        </div>
-
-        <div class="contact">
-          <div class="av" id="avatar">K</div>
-          <div class="nm" id="contactName">Kontak</div>
-        </div>
-
-        <div class="chat" id="chatArea">
-          
-          <div class="tapback" id="tapback">
-            <span class="tbEmoji" data-v="🔥">🔥</span><span class="tbEmoji" data-v="⚡">⚡</span><span class="tbEmoji" data-v="🚀">🚀</span><span class="tbMore">+</span>
-          </div>
-
-          <div class="bubbleWrap" id="inBubbleWrap">
-            <div class="msg in"><span id="showmsg">Tidak pernah menjadi bintang, tapi tak pernah dikenal karena terlalu terang</span></div>
-            <div class="time2" id="time2">11:11</div>
-          </div>
-
-          <div class="bubbleWrap out" id="replyWrap" style="display:none">
-            <div class="msg out"><span id="showReply"></span></div>
-            <div class="time2" id="timeReply">11:11</div>
-          </div>
-
-          <div class="menu">
-            <div>Membalas <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></span></div>
-            <div>Teruskan <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></span></div>
-            <div>Salin <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span></div>
-            <div>Beri Bintang <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span></div>
-            <div class="danger">Hapus <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ff6b66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></span></div>
-          </div>
-          <div class="menu menu2">
-            <div>Lainnya... <span></span></div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="taphint">Download PNG kualitas tinggi di bawah ini</div>
-  <div class="dlWrap" id="dlWrap">
-    <div class="glowWrap">
-      <button class="dlBtn has-ripple" id="dlBtn" onclick="saveHighRes(event)">
-        <span>⬇ Download Gambar</span>
-      </button>
-    </div>
-  </div>
-
-  <div class="foot">
-    <div class="credit">SXVV Chat Generator • SV</div>
-    <div class="note">Mockup tampilan chat, bukan aplikasi pesan asli dan tidak mengubah aplikasi apa pun.</div>
-  </div>
-
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
-<script>
-(function(){
-  'use strict';
-
-  const DEBUG = false;
-  
-  const $ = id => document.getElementById(id);
-  const EL = {
-    battery: $('battery'), signal: $('signal'), provider: $('provider'), time: $('time'),
-    contact: $('contact'), message: $('message'), reply: $('reply'), reaction: $('reaction'),
-    clock: $('clock'), time2: $('time2'), timeReply: $('timeReply'), sigLabel: $('sigLabel'), sosLabel: $('sosLabel'),
-    sigbars: $('sigbars'), wifiIcon: $('wifiIcon'), battfill: $('battfill'), battpct: $('battpct'),
-    contactName: $('contactName'), avatar: $('avatar'), showmsg: $('showmsg'), showReply: $('showReply'),
-    inBubbleWrap: $('inBubbleWrap'), replyWrap: $('replyWrap'), chatArea: $('chatArea'),
-    landing: $('landing'), main: $('mainApp'), enterBtn: $('enterBtn'), btnBuat: $('btnBuat'),
-    btnReset: $('btnReset'), dlBtn: $('dlBtn'), dlWrap: $('dlWrap')
-  };
-  
-  const TB_EMOJIS = document.querySelectorAll('.tbEmoji');
-  const DEFAULTS = {
-    battery:'88', provider:'Indosat', time:'11:11', signal:'LTE', contact:'Kontak',
-    message:'Tidak pernah menjadi bintang, tapi tak pernah dikenal karena terlalu terang',
-    reply:'', reaction:'🔥'
-  };
-
-  let entering = false;
-  let landingDone = false;
-  let genPending = false;
-
-  function getFirstGrapheme(str){
-    str = (str || '').trim();
-    if(!str) return 'K';
-    const chars = Array.from(str);
-    let first = chars[0];
-    if(chars.length > 1 && /[\uD800-\uDBFF]/.test(str.charAt(0))){ first = chars[0] + chars[1]; }
-    return first.toUpperCase();
-  }
-
-  if(EL.battery){
-    EL.battery.addEventListener('wheel', (e) => { if(document.activeElement === EL.battery) e.preventDefault(); }, { passive: false });
-  }
-
-  function handleTimeInput() {
-    let v = EL.time.value.replace(/[^0-9]/g, '');
-    if (v.length > 4) v = v.slice(0, 4);
-    
-    if (v.length >= 2) {
-      EL.time.value = v.slice(0, 2) + ':' + v.slice(2);
-    } else {
-      EL.time.value = v;
-    }
-    scheduleGenerate();
-  }
-
-  function handleTimeBlur() {
-    let v = EL.time.value.replace(/[^0-9]/g, '');
-    if (v.length === 0) {
-      EL.time.value = '11:11';
-    } else {
-      let hh = parseInt(v.slice(0, 2) || '0', 10);
-      let mm = parseInt(v.slice(2, 4) || '0', 10);
-      if (hh > 23) hh = 23;
-      if (mm > 59) mm = 59;
-      EL.time.value = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
-    }
-    scheduleGenerate();
-  }
-
-  function scheduleGenerate(){
-    if(genPending) return;
-    genPending = true;
-    requestAnimationFrame(() => { genPending = false; generate(); });
-  }
-
-  function clampBattery(){
-    let v = parseInt(EL.battery.value);
-    if(isNaN(v)) v = 88;
-    v = Math.max(1, Math.min(100, v));
-    EL.battery.value = v;
-    generate();
-  }
-
-  function resetFields(){
-    EL.battery.value  = DEFAULTS.battery;
-    EL.provider.value = DEFAULTS.provider;
-    EL.time.value     = DEFAULTS.time;
-    EL.signal.value   = DEFAULTS.signal;
-    EL.contact.value  = DEFAULTS.contact;
-    EL.message.value  = DEFAULTS.message;
-    EL.reply.value    = DEFAULTS.reply;
-    EL.reaction.value = DEFAULTS.reaction;
-    generate();
-  }
-
-  function useNow(){
-    const d = new Date();
-    EL.time.value = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
-    generate();
-  }
-
-  function generate(){
-    const b = Math.max(1, Math.min(100, parseInt(EL.battery.value) || 88));
-    const t = EL.time.value || '11:11';
-    const s = EL.signal.value || 'LTE';
-    const contact = EL.contact.value || 'Kontak';
-    const m = EL.message.value || '';
-    const reply = EL.reply.value.trim();
-    const r = EL.reaction.value || '🔥';
-
-    if(EL.clock.textContent !== t) {
-      EL.clock.textContent = t;
-      EL.time2.textContent = t;
-      if (EL.timeReply) EL.timeReply.textContent = t;
-    }
-
-    const isSOS  = s === 'SOS';
-    const isWifi = s === 'Wi-Fi';
-    const isData = !isSOS && !isWifi;
-
-    if(EL.sigLabel.textContent !== s) EL.sigLabel.textContent = s;
-    if(EL.sigLabel.style.display !== (isData ? 'inline' : 'none')) EL.sigLabel.style.display = isData ? 'inline' : 'none';
-    if(EL.sosLabel.style.display !== (isSOS ? 'inline' : 'none')) EL.sosLabel.style.display = isSOS ? 'inline' : 'none';
-    if(EL.sigbars.style.display !== ((isSOS || isWifi) ? 'none' : 'block')) EL.sigbars.style.display = (isSOS || isWifi) ? 'none' : 'block';
-    if(EL.wifiIcon.style.display !== (isWifi ? 'block' : 'none')) EL.wifiIcon.style.display = isWifi ? 'block' : 'none';
-
-    const battLow = b < 20;
-    const battColor = battLow ? '#ff3b30' : '#ffd400';
-    const battTextColor = battLow ? '#ffffff' : '#241a00';
-    
-    if(EL.battfill.style.background !== battColor) EL.battfill.style.background = battColor;
-    if(EL.battpct.textContent !== String(b)) EL.battpct.textContent = b;
-    if(EL.battpct.style.color !== battTextColor) EL.battpct.style.color = battTextColor;
-
-    if(EL.contactName.textContent !== contact) EL.contactName.textContent = contact;
-    const newAvatar = getFirstGrapheme(contact);
-    if(EL.avatar.textContent !== newAvatar) EL.avatar.textContent = newAvatar;
-
-    if(m.trim()){
-      if(EL.showmsg.textContent !== m) EL.showmsg.textContent = m;
-      if(EL.inBubbleWrap.style.display === 'none') EL.inBubbleWrap.style.display = 'inline-block';
-    } else {
-      if(EL.inBubbleWrap.style.display !== 'none') EL.inBubbleWrap.style.display = 'none';
-    }
-
-    if(reply){
-      if(EL.showReply.textContent !== reply) EL.showReply.textContent = reply;
-      if(EL.replyWrap.style.display === 'none') EL.replyWrap.style.display = 'inline-block';
-    } else {
-      if(EL.replyWrap.style.display !== 'none') EL.replyWrap.style.display = 'none';
-    }
-
-    for(let i = 0; i < TB_EMOJIS.length; i++){
-      const isSel = TB_EMOJIS[i].dataset.v === r;
-      if (TB_EMOJIS[i].classList.contains('sel') !== isSel) {
-          TB_EMOJIS[i].classList.toggle('sel', isSel);
-      }
-    }
-  }
-
-  function playBurst(btn, ev){
-    if(!btn || btn.dataset.bursting === '1') return;
-    btn.dataset.bursting = '1';
-
-    const rect = btn.getBoundingClientRect();
-    let px, py;
-    if(ev && typeof ev.clientX === 'number' && (ev.clientX !== 0 || ev.clientY !== 0)){
-      px = ev.clientX; py = ev.clientY;
-    } else {
-      px = rect.left + rect.width / 2; py = rect.top + rect.height / 2;
-    }
-
-    const size = Math.max(rect.width, rect.height) * 2.2;
-    const ripple = document.createElement('span');
-    ripple.className = 'ripple';
-    ripple.style.width = size + 'px'; ripple.style.height = size + 'px';
-    ripple.style.setProperty('--rx', (px - rect.left) + 'px');
-    ripple.style.setProperty('--ry', (py - rect.top) + 'px');
-    btn.appendChild(ripple);
-
-    const glowSize = Math.max(rect.width, rect.height) * 2.4;
-    const glow = document.createElement('div');
-    glow.className = 'glowBurst';
-    glow.style.width = glowSize + 'px'; glow.style.height = glowSize + 'px';
-    glow.style.left = (rect.left + rect.width / 2) + 'px';
-    glow.style.top = (rect.top + rect.height / 2) + 'px';
-    document.body.appendChild(glow);
-
-    btn.classList.add('bursting');
-
-    const cleanup = () => {
-      ripple.remove(); glow.remove();
-      btn.classList.remove('bursting');
-      delete btn.dataset.bursting;
-    };
-    ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
-    glow.addEventListener('animationend', () => glow.remove(), { once: true });
-    btn.addEventListener('animationend', () => {
-      btn.classList.remove('bursting'); delete btn.dataset.bursting;
-    }, { once: true });
-    setTimeout(cleanup, 1200);
-  }
-
-  function handleEnter(ev){
-    if(entering) return;
-    entering = true;
-    playBurst(EL.enterBtn, ev);
-
-    const fadeDone = new Promise(resolve => {
-      let done = false;
-      const finish = () => { if(!done){ done = true; resolve(); } };
-      EL.landing.addEventListener('transitionend', finish, { once: true });
-      setTimeout(finish, 320);
-    });
-
-    requestAnimationFrame(() => {
-      EL.landing.style.opacity = '0';
-      EL.landing.style.transform = 'scale(.98)';
-    });
-
-    fadeDone.then(() => {
-      if(landingDone) return;
-      landingDone = true;
-      EL.landing.style.display = 'none';
-      EL.main.style.display = 'block';
-      generate();
-      window.scrollTo(0, 0);
-    });
-  }
-
-  function handleAction(type, ev){
-    const btn = (ev && ev.currentTarget) || (type === 'buat' ? EL.btnBuat : EL.btnReset);
-    playBurst(btn, ev);
-    if(type === 'buat') generate();
-    else resetFields();
-  }
-
-  async function tryNativeDownload(blob){
-    try {
-      if(!('claude' in window)) return false;
-      const claude = window.claude;
-      if(!claude || typeof claude !== 'object' || typeof claude.use !== 'function') return false;
-      const dl = await claude.use('downloads');
-      if(!dl || typeof dl !== 'object' || typeof dl.save !== 'function') return false;
-      await dl.save({ filename: 'sxvv-chat.png', data: blob });
-      return true;
-    } catch(_) { return false; }
-  }
-
-  async function saveHighRes(ev){
-    const btn = EL.dlBtn;
-    
-    if(window.__html2canvasFailed || typeof window.html2canvas !== 'function'){
-      alert('Library gambar belum termuat.\n\nPastikan ada koneksi internet, lalu tunggu beberapa detik dan coba lagi.');
-      return;
-    }
-
-    const label = btn.innerHTML;
-    btn.innerHTML = '<span>Menyiapkan...</span>';
-
-    document.body.classList.add('is-capturing');
-    await new Promise(r => setTimeout(r, 50)); 
-
-    let objectUrl = null, prevRadius = '', prevMaxHeight = '', prevOverflow = '', prevScrollTop = 0;
-    let target = null, chatArea = null;
-
-    try{
-      if(document.fonts && document.fonts.ready){ try{ await document.fonts.ready; }catch(_){} }
-      
-      target = document.querySelector('.screen');
-      chatArea = EL.chatArea;
-      prevRadius = target.style.borderRadius; prevMaxHeight = chatArea.style.maxHeight;
-      prevOverflow = chatArea.style.overflow; prevScrollTop = chatArea.scrollTop;
-
-      target.style.borderRadius = '0'; chatArea.style.maxHeight = 'none';
-      chatArea.style.overflow = 'visible'; chatArea.scrollTop = 0;
-
-      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-
-      const canvas = await window.html2canvas(target, {
-        scale: 2, backgroundColor: '#000000', useCORS: true, allowTaint: false, logging: false, imageTimeout: 8000
-      });
-
-      target.style.borderRadius = prevRadius; chatArea.style.maxHeight = prevMaxHeight;
-      chatArea.style.overflow = prevOverflow; chatArea.scrollTop = prevScrollTop;
-
-      const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
-      if(!blob){ alert('Gagal membuat gambar. Coba lagi.'); return; }
-
-      const nativeOk = await tryNativeDownload(blob);
-      if(nativeOk) return;
-
-      objectUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = objectUrl; a.download = 'sxvv-chat.png'; a.rel = 'noopener noreferrer';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-
-    } catch(err){
-      if(DEBUG) console.error('[SXVV] Export failed:', err);
-      alert('Gagal mengunduh gambar. Silakan coba lagi.');
-    } finally {
-      document.body.classList.remove('is-capturing');
-
-      try{
-        if(target && prevRadius !== '') target.style.borderRadius = prevRadius;
-        if(chatArea){ chatArea.style.maxHeight = prevMaxHeight; chatArea.style.overflow = prevOverflow; chatArea.scrollTop = prevScrollTop; }
-      }catch(_){}
-      
-      if(objectUrl){ setTimeout(() => { try{ URL.revokeObjectURL(objectUrl); }catch(_){} }, 1000); }
-      
-      btn.innerHTML = label; 
-    }
-  }
-
-  window.scheduleGenerate = scheduleGenerate; 
-  window.clampBattery = clampBattery;
-  window.resetFields = resetFields; 
-  window.useNow = useNow; 
-  window.generate = generate;
-  window.handleEnter = handleEnter; 
-  window.handleAction = handleAction; 
-  window.saveHighRes = saveHighRes;
-  window.handleTimeInput = handleTimeInput;
-  window.handleTimeBlur = handleTimeBlur;
-
-  generate();
-})();
-</script>
-</body>
-</html>
+@media (max-width:360px){.wrap{padding:24px 12px 48px}.panel{padding:18px;border-radius:26px}.row{gap:6px}.nowbtn{padding:0 12px;font-size:12px}button.generate{font-size:14px;padding:13px}.landingInner{transform:translateY(-8%)}.heroTitle{font-size:22px}.enterBtn{padding:14px 32px;font-size:14px}.dlBtn{padding:12px 22px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.panel{background:rgba(22,26,38,.94)}.landingCard{background:rgba(22,26,38,.96)}input,select,textarea{background
