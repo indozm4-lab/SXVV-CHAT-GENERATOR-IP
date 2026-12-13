@@ -501,7 +501,7 @@ window.__loadHtml2Canvas().catch(function(){});
   }
 
   // Render layar chat dari salinan DOM; preview asli tidak diubah
-  async function renderScreen(layer, size, base, width, panels){
+  async function renderScreen(layer, size, base, width){
     const scale = size.w / width;
     return window.html2canvas(document.querySelector('.screen'), {
       scale: scale, backgroundColor: null, useCORS: true, logging: false, imageTimeout: 8000,
@@ -520,13 +520,10 @@ window.__loadHtml2Canvas().catch(function(){});
         } else {
           scr.style.background = 'transparent';
           pseudo.forEach(e => e.style.display = 'none');
-          const o = scr.getBoundingClientRect();
-          scr.querySelectorAll('.tapback,.menu').forEach(e => {
-            const r = e.getBoundingClientRect();
-            if(!r.height) return;
-            panels.push({x:(r.left-o.left)*scale, y:(r.top-o.top)*scale, w:r.width*scale, h:r.height*scale,
-              r:Math.min(parseFloat(doc.defaultView.getComputedStyle(e).borderTopLeftRadius)*scale, r.height*scale/2)});
-          });
+          // Panel hitam polos; bayangan dimatikan agar tidak muncul kotak di tengah menu
+          scr.querySelectorAll('.tapback,.menu').forEach(e => e.style.cssText += ';background:#000;box-shadow:none');
+          // html2canvas tidak mendukung tabular-nums (muncul spasi di jam)
+          scr.querySelector('.status .time').style.fontVariantNumeric = 'normal';
         }
       }
     });
@@ -534,44 +531,17 @@ window.__loadHtml2Canvas().catch(function(){});
 
   function newCanvas(w, h){ const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
 
-  // Blur dengan cara diperkecil lalu diperbesar bertahap (jalan di semua browser)
-  function blurred(src){
-    let c = src;
-    [4, 16, 8, 4, 1].forEach(div => {
-      const n = newCanvas(Math.ceil(src.width/div), Math.ceil(src.height/div));
-      const x = n.getContext('2d');
-      x.imageSmoothingQuality = 'high';
-      x.drawImage(c, 0, 0, n.width, n.height);
-      c = n;
-    });
-    return c;
-  }
-
   async function buildImage(){
     const size = exportSize();
     const base = document.querySelector('.screen').offsetWidth;
     const need = ['.status','.contact'].reduce((t, q) => t + document.querySelector(q).offsetHeight, EL.chatArea.scrollHeight);
     const width = Math.max(base, Math.ceil(need * size.w / size.h));   // pesan panjang tidak terpotong
-    const panels = [];
-    const bg = await renderScreen('bg', size, base, width, panels);
-    const fg = await renderScreen('fg', size, base, width, panels);
+    const bg = await renderScreen('bg', size, base, width);
+    const fg = await renderScreen('fg', size, base, width);
     const out = newCanvas(size.w, size.h), ctx = out.getContext('2d');
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, size.w, size.h);
     ctx.drawImage(bg, 0, 0, size.w, size.h);
-    const soft = blurred(out);
-    panels.forEach(p => {
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(p.x + p.r, p.y);
-      ctx.arcTo(p.x + p.w, p.y, p.x + p.w, p.y + p.h, p.r);
-      ctx.arcTo(p.x + p.w, p.y + p.h, p.x, p.y + p.h, p.r);
-      ctx.arcTo(p.x, p.y + p.h, p.x, p.y, p.r);
-      ctx.arcTo(p.x, p.y, p.x + p.w, p.y, p.r);
-      ctx.clip();
-      ctx.drawImage(soft, 0, 0, size.w, size.h);
-      ctx.restore();
-    });
     ctx.drawImage(fg, 0, 0, size.w, size.h);
     return out;
   }
