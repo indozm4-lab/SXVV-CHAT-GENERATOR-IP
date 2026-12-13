@@ -58,6 +58,7 @@ button.generate,.enterBtn,.dlBtn{position:relative;overflow:hidden;border:1px so
 button.generate{width:100%;padding:15px;font-size:15px;margin-top:18px}
 button.generate>span,.enterBtn>span,.dlBtn>span{position:relative;z-index:2;pointer-events:none}
 .dlBtn{padding:14px 28px;font-size:14px;display:inline-flex;align-items:center;gap:9px}
+.dlBtn>.ripple{position:absolute;z-index:1}
 .enterBtn{padding:15px 40px;font-size:15px}
 .has-ripple{position:relative;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 30%,rgba(255,235,200,.20) 60%,transparent 78%);transform:translate3d(-50%,-50%,0) scale(0);left:var(--rx,0px);top:var(--ry,0px);opacity:.95;animation:rippleOut .45s var(--ease) forwards;mix-blend-mode:screen;will-change:transform,opacity;contain:layout paint}
@@ -115,4 +116,460 @@ button.generate>span,.enterBtn>span,.dlBtn>span{position:relative;z-index:2;poin
 @keyframes heroShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .glowWrap{position:relative;display:inline-flex;align-items:center;justify-content:center;isolation:isolate}
 .glowWrap:before{content:"";position:absolute;inset:-12px;border-radius:999px;background:radial-gradient(50% 50% at 50% 50%,rgba(255,159,10,.32),transparent 72%);filter:blur(5px);z-index:-1;pointer-events:none}
-@media (max-width:360px){.
+@media (max-width:360px){.wrap{padding:24px 12px 48px}.panel{padding:18px;border-radius:26px}.row{gap:6px}.nowbtn{padding:0 12px;font-size:12px}button.generate{font-size:14px;padding:13px}.landingInner{transform:translateY(-8%)}.heroTitle{font-size:22px}.enterBtn{padding:14px 32px;font-size:14px}.dlBtn{padding:12px 22px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.panel{background:rgba(22,26,38,.94)}.landingCard{background:rgba(22,26,38,.96)}input,select,textarea{background:rgba(255,255,255,.10)}.nowbtn{background:rgba(255,255,255,.12)}.tapback,.menu{background:rgba(60,60,70,.92)}}
+body.is-capturing .taphint{visibility:hidden !important;opacity:0 !important}
+body.is-capturing .tapback,body.is-capturing .menu{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:rgba(45,45,55,.95) !important}
+</style>
+</head>
+<body>
+<div class="landing" id="landing">
+  <div class="landingInner">
+    <div class="mark landingMark">SV</div>
+    <div class="landingCard"><div class="heroWrap"><h1 class="heroTitle">Welcome To<br>SXVV Chat Generator</h1></div></div>
+    <div class="glowWrap"><button class="enterBtn has-ripple" id="enterBtn" type="button" onclick="handleEnter(event)"><span>MASUK</span></button></div>
+  </div>
+</div>
+
+<div class="wrap" id="mainApp" style="display:none">
+  <div class="brand"><div class="mark">SV</div><div><h1>SXVV Chat Generator</h1><p>Buat mockup tampilan chat iOS</p></div></div>
+  <div class="panel">
+    <p class="section-label">Status bar</p>
+    <div class="row">
+      <div class="field"><label for="battery">Baterai</label><input id="battery" type="number" min="1" max="100" value="88" inputmode="numeric" autocomplete="off" oninput="scheduleGenerate()" onblur="clampBattery()" onwheel="this.blur()"></div>
+      <div class="field"><label for="signal">Sinyal</label><select id="signal" onchange="scheduleGenerate()"><option>5G</option><option selected>LTE</option><option>4G</option><option>3G</option><option>Wi-Fi</option><option>SOS</option></select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="time">Jam</label><div class="timerow">
+        <input id="time" value="11:11" maxlength="5" inputmode="numeric" autocomplete="off" placeholder="HH:MM" oninput="handleTimeInput(event)" onblur="handleTimeBlur()">
+        <button class="nowbtn" type="button" onclick="useNow()">Now</button>
+      </div></div>
+    </div>
+    <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent);margin:20px 0"></div>
+    <p class="section-label">Percakapan</p>
+    <div class="field"><label for="contact">Nama kontak</label><input id="contact" value="Kontak" maxlength="40" autocomplete="off" oninput="scheduleGenerate()" onblur="normalizeContact()"></div>
+    <div class="field"><label for="message">Pesan masuk</label><textarea id="message" maxlength="800" autocomplete="off" oninput="scheduleGenerate()">Tidak pernah menjadi bintang, tapi tak pernah dikenal karena terlalu terang</textarea></div>
+    <div class="field"><label for="reply">Pesan balasan (opsional)</label><textarea id="reply" maxlength="800" autocomplete="off" oninput="scheduleGenerate()" placeholder="Kosongkan kalau gak perlu"></textarea></div>
+    <div class="field"><label for="reaction">Reaksi (tapback)</label><select id="reaction" onchange="scheduleGenerate()"><option value="🔥" selected>🔥 Fire</option><option value="⚡">⚡ Zap</option><option value="🚀">🚀 Rocket</option></select></div>
+    <div class="row" style="margin-top:20px">
+      <button class="generate has-ripple" id="btnBuat" type="button" style="margin-top:0;flex:1" onclick="handleAction('buat',event)"><span>Buat</span></button>
+      <button class="nowbtn has-ripple" id="btnReset" style="flex-shrink:0;padding:0 20px" type="button" onclick="handleAction('reset',event)"><span>Reset</span></button>
+    </div>
+  </div>
+
+  <div class="resultTitle">Hasil</div>
+  <div class="phoneOuter"><div class="phone" role="img" aria-label="Pratinjau tampilan chat"><div class="screen">
+    <div class="notch"></div><div class="homebar"></div>
+    <div class="status">
+      <span class="time" id="clock">11:11</span>
+      <div class="stat-right">
+        <span id="sigLabel" style="display:none"></span>
+        <span id="sosLabel" style="display:none;letter-spacing:.3px">SOS</span>
+        <svg class="sigbars" id="sigbars" viewBox="0 0 18 12" width="15" height="10"><rect x="0" y="7" width="3" height="5" rx="0.7" fill="#fff"/><rect x="5" y="5" width="3" height="7" rx="0.7" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="0.7" fill="#fff"/><rect x="15" y="1" width="3" height="11" rx="0.7" fill="#fff"/></svg>
+        <svg class="wifi" id="wifiIcon" viewBox="0 0 16 12" width="11" height="9" style="display:none"><path d="M8 10.4a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2zM4.9 7.2a4.6 4.6 0 0 1 6.2 0 .55.55 0 0 1-.75.8 3.5 3.5 0 0 0-4.7 0 .55.55 0 0 1-.75-.8zM2.6 4.6a8.2 8.2 0 0 1 10.8 0 .55.55 0 1 1-.73.82 7.1 7.1 0 0 0-9.34 0 .55.55 0 1 1-.73-.82z" fill="#fff"/></svg>
+        <span class="batt"><span class="battshell"><span class="battfill" id="battfill"></span><span class="battnum" id="battpct">88</span></span><span class="nub"></span></span>
+      </div>
+    </div>
+    <div class="contact"><div class="av" id="avatar">K</div><div class="nm" id="contactName">Kontak</div></div>
+    <div class="chat" id="chatArea">
+      <div class="tapback" id="tapback" aria-hidden="true"><span class="tbEmoji" data-v="🔥">🔥</span><span class="tbEmoji" data-v="⚡">⚡</span><span class="tbEmoji" data-v="🚀">🚀</span><span class="tbMore">+</span></div>
+      <div class="bubbleWrap" id="inBubbleWrap"><div class="msg in"><span id="showmsg"></span></div><div class="time2" id="time2">11:11</div></div>
+      <div class="bubbleWrap out" id="replyWrap" style="display:none"><div class="msg out"><span id="showReply"></span></div><div class="time2" id="timeReply">11:11</div></div>
+      <div class="menu" aria-hidden="true">
+        <div>Membalas <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></span></div>
+        <div>Teruskan <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></span></div>
+        <div>Salin <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span></div>
+        <div>Beri Bintang <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span></div>
+        <div class="danger">Hapus <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ff6b66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></span></div>
+      </div>
+      <div class="menu menu2" aria-hidden="true"><div>Lainnya... <span></span></div></div>
+    </div>
+  </div></div></div>
+
+  <div class="taphint">Download PNG kualitas tinggi di bawah ini</div>
+  <div class="dlWrap"><div class="glowWrap"><button class="dlBtn has-ripple" id="dlBtn" type="button" onclick="saveHighRes(event)"><span>⬇ Download Gambar</span></button></div></div>
+  <div class="foot"><div class="credit">SXVV Chat Generator • SV</div><div class="note">Mockup tampilan chat, bukan aplikasi pesan asli dan tidak mengubah aplikasi apa pun.</div></div>
+</div>
+
+<script>
+window.__loadHtml2Canvas = (function(){
+  var pending = null;
+  var SRI = 'sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==';
+  var URLS = [
+    'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+    'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'
+  ];
+
+  function load(src){
+    return new Promise(function(resolve, reject){
+      var s = document.createElement('script');
+      var timer = setTimeout(fail, 10000);
+      function fail(){
+        clearTimeout(timer);
+        s.onload = s.onerror = null;
+        s.remove();
+        reject(new Error('html2canvas'));
+      }
+      s.onload = function(){
+        if (typeof window.html2canvas !== 'function') return fail();
+        clearTimeout(timer);
+        resolve();
+      };
+      s.onerror = fail;
+      s.src = src;
+      s.integrity = SRI;
+      s.crossOrigin = 'anonymous';
+      s.referrerPolicy = 'no-referrer';
+      document.head.appendChild(s);
+    });
+  }
+
+  return function(){
+    if (typeof window.html2canvas === 'function') return Promise.resolve();
+    if (!pending) {
+      pending = load(URLS[0])
+        .catch(function(){ return load(URLS[1]); })
+        .catch(function(err){ pending = null; throw err; });
+    }
+    return pending;
+  };
+})();
+
+// Muat di latar belakang, tidak menahan halaman
+window.__loadHtml2Canvas().catch(function(){});
+</script>
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const EL = {};
+  ['battery','signal','time','contact','message','reply','reaction','clock','time2','timeReply','sigLabel','sosLabel','sigbars','wifiIcon','battfill','battpct','contactName','avatar','showmsg','showReply','inBubbleWrap','replyWrap','tapback','chatArea','landing','mainApp','enterBtn','btnBuat','btnReset','dlBtn'].forEach(id => EL[id] = $(id));
+  const TB = document.querySelectorAll('.tbEmoji');
+  const MENUS = document.querySelectorAll('.menu');
+  const BARS = EL.sigbars.querySelectorAll('rect');
+  const DEFAULTS = {battery:'88', time:'11:11', signal:'LTE', contact:'Kontak',
+    message:'Tidak pernah menjadi bintang, tapi tak pernah dikenal karena terlalu terang', reply:'', reaction:'🔥'};
+  const DIGIT_RE = /\d/;
+  let entering = false, pending = false, saving = false;
+  const pad = n => String(n).padStart(2, '0');
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const show = (el, val) => { if (el.style.display !== val) el.style.display = val; };
+  const text = (el, val) => { if (el.textContent !== String(val)) el.textContent = val; };
+
+  function firstGrapheme(str){
+    str = (str || '').trim();
+    if (!str) return 'K';
+    let first;
+    try{
+      first = window.Intl && Intl.Segmenter
+        ? new Intl.Segmenter().segment(str)[Symbol.iterator]().next().value.segment
+        : Array.from(str)[0];
+    }catch(_){
+      first = Array.from(str)[0];
+    }
+    return (first || 'K').toUpperCase();
+  }
+
+  function timeDigits(raw){ return (raw || '').replace(/\D/g, '').slice(0, 4); }
+
+  function colonDigits(raw){
+    const i = raw.indexOf(':');
+    if (i < 0) return null;
+    const before = (raw.slice(0, i).match(/\d/g) || []).length;
+    if (before < 1 || before > 2) return null;
+    return before;
+  }
+
+  function formatTimeInput(raw){
+    const digits = timeDigits(raw);
+    const p = colonDigits(raw);
+    if (p !== null){
+      const h = digits.slice(0, p);
+      const m = digits.slice(p, p + 2);
+      if (!h && !m) return '';
+      return h + ':' + m;
+    }
+    if (digits.length === 4) return digits.slice(0, 2) + ':' + digits.slice(2, 4);
+    return digits;
+  }
+
+  function parseTimeValue(raw){
+    const digits = timeDigits(raw);
+    const p = colonDigits(raw);
+    let h, m;
+    if (p !== null){
+      h = parseInt(digits.slice(0, p), 10) || 0;
+      m = parseInt(digits.slice(p, p + 2), 10) || 0;
+    } else if (!digits){
+      h = 11; m = 11;
+    } else if (digits.length <= 2){
+      h = parseInt(digits, 10) || 0;
+      m = 0;
+    } else if (digits.length === 3){
+      const h1 = parseInt(digits[0], 10) || 0;
+      const mm = parseInt(digits.slice(1, 3), 10) || 0;
+      const hh = parseInt(digits.slice(0, 2), 10) || 0;
+      const mt = (parseInt(digits[2], 10) || 0) * 10;
+      if (mm <= 59){
+        h = h1; m = mm;
+      } else if (hh <= 23){
+        h = hh; m = mt;
+      } else {
+        h = h1; m = mm;
+      }
+    } else {
+      h = parseInt(digits.slice(0, 2), 10) || 0;
+      m = parseInt(digits.slice(2, 4), 10) || 0;
+    }
+    if (h === 24) h = 0;
+    return {h: clamp(h, 0, 23), m: clamp(m, 0, 59)};
+  }
+
+  function handleTimeInput(ev){
+    const input = EL.time;
+    const raw = input.value;
+    const caret = input.selectionStart == null ? raw.length : input.selectionStart;
+    const digitsBefore = (raw.slice(0, caret).match(/\d/g) || []).length;
+    const masked = formatTimeInput(raw);
+    input.value = masked;
+    let pos = 0, seen = 0;
+    if (digitsBefore > 0){
+      for (let i = 0; i < masked.length; i++){
+        if (DIGIT_RE.test(masked[i])){
+          seen++;
+          if (seen === digitsBefore){ pos = i + 1; break; }
+        }
+      }
+      if (seen < digitsBefore) pos = masked.length;
+    }
+    if (raw[caret - 1] === ':'){
+      const ci = masked.indexOf(':', Math.max(0, pos - 1));
+      if (ci > -1) pos = ci + 1;
+    }
+    try { input.setSelectionRange(pos, pos); } catch(_){}
+    scheduleGenerate();
+  }
+
+  function handleTimeBlur(){
+    const parsed = parseTimeValue(EL.time.value);
+    EL.time.value = pad(parsed.h) + ':' + pad(parsed.m);
+    generate();
+  }
+
+  function normalizeContact(){
+    const v = EL.contact.value.trim();
+    EL.contact.value = v || 'Kontak';
+    generate();
+  }
+
+  function battValue(){
+    const raw = EL.battery.valueAsNumber;
+    const v = Number.isFinite(raw) ? raw : 88;
+    return clamp(Math.round(v), 1, 100);
+  }
+
+  function clampBattery(){
+    EL.battery.value = battValue();
+    generate();
+  }
+
+  function generate(){
+    const b = battValue();
+    const parsed = parseTimeValue(EL.time.value);
+    const t = pad(parsed.h) + ':' + pad(parsed.m);
+    const s = EL.signal.value || 'LTE';
+    const contact = EL.contact.value.trim() || 'Kontak';
+    const m = EL.message.value;
+    const reply = EL.reply.value;
+
+    text(EL.clock, t);
+    text(EL.time2, t);
+    text(EL.timeReply, t);
+
+    const sos = s === 'SOS', wifi = s === 'Wi-Fi';
+    text(EL.sigLabel, s);
+    show(EL.sigLabel, !sos && !wifi ? 'inline' : 'none');
+    show(EL.sosLabel, sos ? 'inline' : 'none');
+    show(EL.sigbars, sos || wifi ? 'none' : 'block');
+    show(EL.wifiIcon, wifi ? 'block' : 'none');
+
+    const activeBars = ({'5G':4, 'LTE':4, '4G':3, '3G':2})[s];
+    BARS.forEach((bar, i) => {
+      bar.style.opacity = (activeBars && i < activeBars) ? '1' : '0.28';
+    });
+
+    EL.battfill.style.transform = 'scaleX(' + (b / 100) + ')';
+    EL.battfill.style.background = b < 20 ? '#ff3b30' : '#ffd400';
+    EL.battpct.style.color = b < 80 ? '#ffffff' : '#241a00';
+    text(EL.battpct, b);
+
+    text(EL.contactName, contact);
+    text(EL.avatar, firstGrapheme(contact));
+
+    text(EL.showmsg, m);
+    text(EL.showReply, reply);
+    const hasMessage = !!m.trim();
+    show(EL.inBubbleWrap, hasMessage ? 'inline-block' : 'none');
+    show(EL.tapback, hasMessage ? 'flex' : 'none');
+    show(EL.replyWrap, reply.trim() ? 'inline-block' : 'none');
+    MENUS.forEach(menu => { menu.style.display = hasMessage ? '' : 'none'; });
+
+    TB.forEach(e => e.classList.toggle('sel', e.dataset.v === EL.reaction.value));
+  }
+
+  function scheduleGenerate(){
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; generate(); });
+  }
+
+  function resetFields(){
+    Object.keys(DEFAULTS).forEach(k => { EL[k].value = DEFAULTS[k]; });
+    generate();
+  }
+
+  function useNow(){
+    const d = new Date();
+    EL.time.value = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    generate();
+  }
+
+  function playBurst(btn, ev){
+    if (!btn || btn.dataset.bursting === '1') return;
+    btn.dataset.bursting = '1';
+    const rect = btn.getBoundingClientRect();
+    const real = ev && typeof ev.clientX === 'number' && (ev.clientX !== 0 || ev.clientY !== 0);
+    const px = real ? ev.clientX : rect.left + rect.width / 2;
+    const py = real ? ev.clientY : rect.top + rect.height / 2;
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.width = ripple.style.height = Math.max(rect.width, rect.height) * 2.2 + 'px';
+    ripple.style.setProperty('--rx', (px - rect.left) + 'px');
+    ripple.style.setProperty('--ry', (py - rect.top) + 'px');
+    btn.appendChild(ripple);
+    // Tombol Download tanpa glow agar layar tidak tertutup
+    let glow = null;
+    if (btn !== EL.dlBtn) {
+      glow = document.createElement('div');
+      glow.className = 'glowBurst';
+      glow.style.width = glow.style.height = Math.max(rect.width, rect.height) * 2.4 + 'px';
+      glow.style.left = (rect.left + rect.width / 2) + 'px';
+      glow.style.top = (rect.top + rect.height / 2) + 'px';
+      document.body.appendChild(glow);
+    }
+    btn.classList.add('bursting');
+    setTimeout(() => {
+      ripple.remove(); if (glow) glow.remove(); btn.classList.remove('bursting'); delete btn.dataset.bursting;
+    }, 500);
+  }
+
+  function handleEnter(ev){
+    if (entering) return;
+    entering = true;
+    playBurst(EL.enterBtn, ev);
+    requestAnimationFrame(() => {
+      EL.landing.style.opacity = '0';
+      EL.landing.style.transform = 'scale(.98)';
+    });
+    setTimeout(() => {
+      EL.landing.style.display = 'none';
+      EL.mainApp.style.display = 'block';
+      generate();
+      window.scrollTo(0, 0);
+    }, 320);
+  }
+
+  function handleAction(type, ev){
+    playBurst(ev.currentTarget, ev);
+    if (type === 'buat') generate(); else resetFields();
+  }
+
+  async function tryNativeDownload(blob){
+    try{
+      if (!window.claude || typeof window.claude.use !== 'function') return false;
+      const dl = await window.claude.use('downloads');
+      if (!dl || typeof dl.save !== 'function') return false;
+      await dl.save({filename:'sxvv-chat.png', data:blob});
+      return true;
+    }catch(_){ return false; }
+  }
+
+  async function saveHighRes(ev){
+    if (saving) return;
+    saving = true;
+    playBurst(EL.dlBtn, ev);
+    const span = EL.dlBtn.querySelector('span');
+    const label = span.textContent;
+    span.textContent = 'Menyiapkan...';
+    EL.dlBtn.setAttribute('aria-busy', 'true');
+    const phone = document.querySelector('.phone');
+    const chat = EL.chatArea;
+    const prev = {
+      maxHeight: chat.style.maxHeight,
+      overflow: chat.style.overflow,
+      scrollTop: chat.scrollTop,
+      contain: phone.style.contain,
+      boxShadow: phone.style.boxShadow
+    };
+    const restore = () => {
+      chat.style.maxHeight = prev.maxHeight;
+      chat.style.overflow = prev.overflow;
+      chat.scrollTop = prev.scrollTop;
+      phone.style.contain = prev.contain;
+      phone.style.boxShadow = prev.boxShadow;
+      document.body.classList.remove('is-capturing');
+    };
+    try{
+      try{
+        await window.__loadHtml2Canvas();
+      }catch(_){
+        alert('Library gambar belum termuat.\n\nPeriksa koneksi internet, lalu tekan Download lagi.');
+        return;
+      }
+      if (document.fonts) await document.fonts.ready.catch(() => {});
+      document.body.classList.add('is-capturing');
+      phone.style.contain = 'none';
+      phone.style.boxShadow = 'none';
+      chat.style.maxHeight = 'none';
+      chat.style.overflow = 'visible';
+      chat.scrollTop = 0;
+      await new Promise(r => setTimeout(r, 60));
+      const canvas = await window.html2canvas(phone, {
+        scale: 3,
+        backgroundColor: null,
+        useCORS: true,
+        logging: false,
+        imageTimeout: 8000
+      });
+      restore();
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+      if (!blob) throw new Error('blob');
+      if (await tryNativeDownload(blob)) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sxvv-chat.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }catch(_){
+      alert('Gagal mengunduh gambar. Silakan coba lagi.');
+    }finally{
+      restore();
+      span.textContent = label;
+      EL.dlBtn.removeAttribute('aria-busy');
+      saving = false;
+    }
+  }
+
+  Object.assign(window, {
+    scheduleGenerate, clampBattery, normalizeContact, resetFields, useNow, generate,
+    handleEnter, handleAction, saveHighRes, handleTimeInput, handleTimeBlur
+  });
+  generate();
+})();
+</script>
+</body>
+</html>
