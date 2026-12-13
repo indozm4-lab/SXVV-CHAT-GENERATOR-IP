@@ -119,8 +119,6 @@ button.generate>span,.enterBtn>span,.dlBtn>span{position:relative;z-index:2;poin
 @media (max-width:360px){.wrap{padding:24px 12px 48px}.panel{padding:18px;border-radius:26px}.row{gap:6px}.nowbtn{padding:0 12px;font-size:12px}button.generate{font-size:14px;padding:13px}.landingInner{transform:translateY(-8%)}.heroTitle{font-size:22px}.enterBtn{padding:14px 32px;font-size:14px}.dlBtn{padding:12px 22px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.panel{background:rgba(22,26,38,.94)}.landingCard{background:rgba(22,26,38,.96)}input,select,textarea{background:rgba(255,255,255,.10)}.nowbtn{background:rgba(255,255,255,.12)}.tapback,.menu{background:rgba(60,60,70,.92)}}
-body.is-capturing .taphint{visibility:hidden !important;opacity:0 !important}
-body.is-capturing .tapback,body.is-capturing .menu{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:rgba(45,45,55,.95) !important}
 </style>
 </head>
 <body>
@@ -495,6 +493,100 @@ window.__loadHtml2Canvas().catch(function(){});
     }catch(_){ return false; }
   }
 
+  // Ukuran hasil = layar HP (portrait) x devicePixelRatio; desktop 1170x2532
+  function exportSize(){
+    if(!window.matchMedia('(pointer: coarse)').matches) return {w:1170, h:2532};
+    const d = window.devicePixelRatio || 1;
+    return {w:Math.round(Math.min(screen.width, screen.height)*d), h:Math.round(Math.max(screen.width, screen.height)*d)};
+  }
+
+  // Render layar chat dari salinan DOM; preview asli tidak diubah
+  async function renderScreen(layer, size, base, width, panels){
+    const scale = size.w / width;
+    return window.html2canvas(document.querySelector('.screen'), {
+      scale: scale, backgroundColor: null, useCORS: true, logging: false, imageTimeout: 8000,
+      onclone: doc => {
+        const scr = doc.querySelector('.screen'), phone = doc.querySelector('.phone');
+        phone.style.cssText += ';contain:none;max-width:none;box-shadow:none';
+        scr.style.cssText += ';width:' + width + 'px;height:' + (size.h/scale) + 'px;border-radius:0;display:flex;flex-direction:column';
+        scr.querySelectorAll('.notch,.homebar').forEach(e => e.style.display = 'none');
+        const parts = scr.querySelectorAll('.status,.contact,.chat');
+        parts.forEach(e => e.style.cssText += ';width:' + base + 'px;align-self:center;flex-shrink:0');
+        doc.querySelector('.chat').style.cssText += ';max-height:none;overflow:visible;flex:1 0 auto';
+        const pseudo = scr.querySelectorAll(':scope > html2canvaspseudoelement');
+        if(layer === 'bg'){
+          parts.forEach(e => e.style.visibility = 'hidden');
+          pseudo.forEach(e => e.style.cssText += ';width:100%;height:100%');
+        } else {
+          scr.style.background = 'transparent';
+          pseudo.forEach(e => e.style.display = 'none');
+          const o = scr.getBoundingClientRect();
+          scr.querySelectorAll('.tapback,.menu').forEach(e => {
+            const r = e.getBoundingClientRect();
+            if(!r.height) return;
+            panels.push({x:(r.left-o.left)*scale, y:(r.top-o.top)*scale, w:r.width*scale, h:r.height*scale,
+              r:Math.min(parseFloat(doc.defaultView.getComputedStyle(e).borderTopLeftRadius)*scale, r.height*scale/2)});
+          });
+        }
+      }
+    });
+  }
+
+  function newCanvas(w, h){ const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+
+  // Blur dengan cara diperkecil lalu diperbesar bertahap (jalan di semua browser)
+  function blurred(src){
+    let c = src;
+    [4, 16, 8, 4, 1].forEach(div => {
+      const n = newCanvas(Math.ceil(src.width/div), Math.ceil(src.height/div));
+      const x = n.getContext('2d');
+      x.imageSmoothingQuality = 'high';
+      x.drawImage(c, 0, 0, n.width, n.height);
+      c = n;
+    });
+    return c;
+  }
+
+  async function buildImage(){
+    const size = exportSize();
+    const base = document.querySelector('.screen').offsetWidth;
+    const need = ['.status','.contact'].reduce((t, q) => t + document.querySelector(q).offsetHeight, EL.chatArea.scrollHeight);
+    const width = Math.max(base, Math.ceil(need * size.w / size.h));   // pesan panjang tidak terpotong
+    const panels = [];
+    const bg = await renderScreen('bg', size, base, width, panels);
+    const fg = await renderScreen('fg', size, base, width, panels);
+    const out = newCanvas(size.w, size.h), ctx = out.getContext('2d');
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, size.w, size.h);
+    ctx.drawImage(bg, 0, 0, size.w, size.h);
+    const soft = blurred(out);
+    panels.forEach(p => {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(p.x + p.r, p.y);
+      ctx.arcTo(p.x + p.w, p.y, p.x + p.w, p.y + p.h, p.r);
+      ctx.arcTo(p.x + p.w, p.y + p.h, p.x, p.y + p.h, p.r);
+      ctx.arcTo(p.x, p.y + p.h, p.x, p.y, p.r);
+      ctx.arcTo(p.x, p.y, p.x + p.w, p.y, p.r);
+      ctx.clip();
+      ctx.drawImage(soft, 0, 0, size.w, size.h);
+      ctx.restore();
+    });
+    ctx.drawImage(fg, 0, 0, size.w, size.h);
+    return out;
+  }
+
+  // Tulis metadata 360 DPI (chunk pHYs) ke PNG
+  async function setDpi(blob){
+    const png = new Uint8Array(await blob.arrayBuffer());
+    const chunk = new Uint8Array(21), v = new DataView(chunk.buffer), ppm = Math.round(360/0.0254);
+    v.setUint32(0, 9); chunk.set([112,72,89,115], 4); v.setUint32(8, ppm); v.setUint32(12, ppm); chunk[16] = 1;
+    let c = 0xffffffff;
+    for(let i = 4; i < 17; i++){ c ^= chunk[i]; for(let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1)); }
+    v.setUint32(17, (c ^ 0xffffffff) >>> 0);
+    return new Blob([png.subarray(0, 33), chunk, png.subarray(33)], {type:'image/png'});
+  }
+
   async function saveHighRes(ev){
     if (saving) return;
     saving = true;
@@ -503,23 +595,6 @@ window.__loadHtml2Canvas().catch(function(){});
     const label = span.textContent;
     span.textContent = 'Menyiapkan...';
     EL.dlBtn.setAttribute('aria-busy', 'true');
-    const phone = document.querySelector('.phone');
-    const chat = EL.chatArea;
-    const prev = {
-      maxHeight: chat.style.maxHeight,
-      overflow: chat.style.overflow,
-      scrollTop: chat.scrollTop,
-      contain: phone.style.contain,
-      boxShadow: phone.style.boxShadow
-    };
-    const restore = () => {
-      chat.style.maxHeight = prev.maxHeight;
-      chat.style.overflow = prev.overflow;
-      chat.scrollTop = prev.scrollTop;
-      phone.style.contain = prev.contain;
-      phone.style.boxShadow = prev.boxShadow;
-      document.body.classList.remove('is-capturing');
-    };
     try{
       try{
         await window.__loadHtml2Canvas();
@@ -528,25 +603,12 @@ window.__loadHtml2Canvas().catch(function(){});
         return;
       }
       if (document.fonts) await document.fonts.ready.catch(() => {});
-      document.body.classList.add('is-capturing');
-      phone.style.contain = 'none';
-      phone.style.boxShadow = 'none';
-      chat.style.maxHeight = 'none';
-      chat.style.overflow = 'visible';
-      chat.scrollTop = 0;
-      await new Promise(r => setTimeout(r, 60));
-      const canvas = await window.html2canvas(phone, {
-        scale: 3,
-        backgroundColor: null,
-        useCORS: true,
-        logging: false,
-        imageTimeout: 8000
-      });
-      restore();
+      const canvas = await buildImage();
       const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
       if (!blob) throw new Error('blob');
-      if (await tryNativeDownload(blob)) return;
-      const url = URL.createObjectURL(blob);
+      const file = await setDpi(blob);
+      if (await tryNativeDownload(file)) return;
+      const url = URL.createObjectURL(file);
       const a = document.createElement('a');
       a.href = url;
       a.download = 'sxvv-chat.png';
@@ -557,7 +619,6 @@ window.__loadHtml2Canvas().catch(function(){});
     }catch(_){
       alert('Gagal mengunduh gambar. Silakan coba lagi.');
     }finally{
-      restore();
       span.textContent = label;
       EL.dlBtn.removeAttribute('aria-busy');
       saving = false;
